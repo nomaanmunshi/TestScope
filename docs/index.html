@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Measured GoogleTest runs, coverage maps, and test impact analysis.">
+  <title>TestScope — Test intelligence</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#overview" aria-label="TestScope overview"><span class="brand-mark">t<span>›</span></span>TestScope<span class="version">0.1</span></a>
+    <label class="workspace-label" for="repository">WORKSPACE</label>
+    <div class="workspace-select"><span class="project-mark">TS</span><select id="repository" aria-label="Repository"><option>Loading results</option></select></div>
+    <div class="nav-caption">OBSERVE</div>
+    <nav id="navigation">
+      <a href="#overview" data-view="overview"><span data-icon="overview"></span>Overview</a>
+      <a href="#runs" data-view="runs"><span data-icon="runs"></span>Test runs<span class="nav-count" id="run-count">—</span></a>
+      <a href="#impact" data-view="impact"><span data-icon="impact"></span>Impact analysis</a>
+      <a href="#coverage" data-view="coverage"><span data-icon="coverage"></span>Coverage map</a>
+      <a href="#analytics" data-view="analytics"><span data-icon="analytics"></span>Test health</a>
+      <div class="nav-caption">WORKSPACE</div>
+      <a href="#environment" data-view="environment"><span data-icon="environment"></span>Environment</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="snapshot-label"><span class="status-dot"></span>Measured snapshot</div>
+      <p id="snapshot-date">Waiting for results</p>
+      <button class="guide-button" id="guide"><span data-icon="terminal"></span>CLI quick reference<span>↗</span></button>
+      <div class="profile"><span class="profile-avatar">TS</span><div>TestScope workspace<small>Local collection · static report</small></div><button id="theme" class="icon-button" aria-label="Toggle dark theme" title="Toggle theme"><span data-icon="theme"></span></button></div>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumb"><span class="crumb-mark" data-icon="folder"></span><span id="repo-crumb">Workspace</span><span class="slash">/</span><strong id="view-crumb">Overview</strong></div>
+      <div class="topbar-actions"><span class="snapshot-chip"><span class="status-dot"></span>Snapshot view</span><button class="icon-button" id="help" title="About this report" aria-label="About this report"><span data-icon="help"></span></button></div>
+    </header>
+    <main id="content" tabindex="-1">
+      <section class="page-heading"><div><div class="eyebrow" id="eyebrow">YOUR TEST SUITE, AT A GLANCE</div><h1 id="page-title">Test results, in context<span>.</span></h1><p id="page-description">Runs, coverage, and a clear reason for every selected suite.</p></div><div class="heading-actions"><button class="button secondary" id="import"><span data-icon="upload"></span>Import results</button><button class="button primary" id="export"><span data-icon="download"></span>Export snapshot</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></section>
+      <div class="scope-bar"><div class="scope-left"><span class="scope-tag" id="scope-repo">Repository</span><span class="scope-separator"></span><label for="environment">Environment</label><select id="environment" aria-label="Filter by environment"><option value="">All environments</option></select></div><span class="scope-note" id="scope-note">Loading measured results…</span></div>
+      <div id="provenance" hidden></div>
+      <div id="view-content" aria-live="polite"><div class="empty-state"><span class="loading-spinner"></span><h2>Reading your results</h2><p>No generated numbers. This dashboard displays collected test output.</p></div></div>
+      <footer class="page-footer"><span><span class="footer-mark">t›</span>TestScope <span class="muted">/</span> Evidence before assumptions.</span><span id="footer-note">Version 0.1.0 · File-level selection</span></footer>
+    </main>
+  </div>
+  <dialog id="modal"><div class="modal-heading"><h2 id="modal-title">Details</h2><button class="icon-button" id="close-modal" aria-label="Close dialog"><span data-icon="close"></span></button></div><div id="modal-body"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
