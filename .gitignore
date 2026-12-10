@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+build*/
+*.sqlite*
+*.profraw
+*.profdata
+dist/
+.coverage
+tmp/
