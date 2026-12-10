@@ -9,6 +9,11 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
+def navigate(page, view):
+    page.locator(f'nav a[data-view="{view}"]').click()
+    page.wait_for_function("view => document.querySelector(`nav a[data-view=\"${view}\"]`).getAttribute('aria-current') === 'page'",arg=view)
+
+
 def main():
     root = Path(__file__).resolve().parents[1]
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root / "docs"))
@@ -26,11 +31,11 @@ def main():
         page.goto(f"http://127.0.0.1:{server.server_port}",wait_until="networkidle")
         page.locator(".metric").first.wait_for()
         for view in ("runs","impact","coverage","analytics","environment","overview"):
-            page.locator(f'nav a[data-view="{view}"]').click()
+            navigate(page,view)
             assert page.locator(f'nav a[data-view="{view}"]').get_attribute("aria-current")=="page"
             assert page.locator("#view-content").inner_text()
             checked.append("view:"+view)
-        page.locator('nav a[data-view="runs"]').click()
+        navigate(page,"runs")
         page.get_by_label("Filter by status").select_option("PASS")
         assert page.locator("tbody tr[data-run]").count()>0
         assert all("PASS" in value for value in page.locator("tbody tr[data-run]").all_text_contents())
@@ -52,6 +57,7 @@ def main():
         snapshot=json.loads(export.read_text())
         assert snapshot["schema_version"]==1 and snapshot["runs"]
         page.locator("#import-file").set_input_files(export)
+        page.wait_for_function("document.getElementById('toast').textContent.startsWith('Imported')")
         assert "Imported" in page.locator("#toast").inner_text()
         invalid=Path(temporary)/"invalid.json"
         invalid.write_text('{"schema_version":1}')
@@ -59,7 +65,7 @@ def main():
         page.wait_for_function("document.getElementById('toast').textContent.includes('Missing')")
         assert page.locator("tbody tr[data-run]").count()>0
         checked.extend(["theme-toggle","export-json","import-roundtrip","invalid-import-preserves-data"])
-        page.locator('nav a[data-view="overview"]').click()
+        navigate(page,"overview")
         for width in (390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Horizontal overflow at {width}px"
