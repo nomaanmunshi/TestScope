@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -45,8 +46,12 @@ def write_report(data, out=None, site=None):
     if site:
         site = Path(site)
         site.mkdir(parents=True, exist_ok=True)
-        for name in ("index.html", "style.css", "app.js"):
+        html = (assets / "index.html").read_text()
+        for name in ("style.css", "app.js"):
             shutil.copyfile(assets / name, site / name)
+            digest = hashlib.sha256((assets / name).read_bytes()).hexdigest()[:12]
+            html = html.replace(f'./{name}', f'./{name}?v={digest}')
+        (site / "index.html").write_text(html)
         (site / "data.json").write_text(encoded)
         (site / ".nojekyll").touch()
         (site / "summary.md").write_text(markdown(data))
