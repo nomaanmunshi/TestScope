@@ -1,0 +1,68 @@
+Backend verification
+test_flake_requires_both_outcomes (test_core.AnalysisTests.test_flake_requires_both_outcomes) ... ok
+test_flakes_do_not_cross_identity_boundaries (test_core.AnalysisTests.test_flakes_do_not_cross_identity_boundaries) ... ok
+test_incomplete_process_not_classified_as_flake (test_core.AnalysisTests.test_incomplete_process_not_classified_as_flake) ... ok
+test_large_sustained_slowdown_is_flagged (test_core.AnalysisTests.test_large_sustained_slowdown_is_flagged) ... ok
+test_selected_runs_do_not_enter_timing_analysis (test_core.AnalysisTests.test_selected_runs_do_not_enter_timing_analysis) ... ok
+test_small_absolute_slowdown_is_ignored (test_core.AnalysisTests.test_small_absolute_slowdown_is_ignored) ... ok
+test_timing_needs_enough_distinct_runs (test_core.AnalysisTests.test_timing_needs_enough_distinct_runs) ... ok
+test_duplicate_identity_rejected (test_core.ParserTests.test_duplicate_identity_rejected) ... ok
+test_empty_report_is_not_success (test_core.ParserTests.test_empty_report_is_not_success) ... ok
+test_lcov_excludes_outside_and_dependency_files (test_core.ParserTests.test_lcov_excludes_outside_and_dependency_files) ... ok
+test_lcov_rejects_invalid_line (test_core.ParserTests.test_lcov_rejects_invalid_line) ... ok
+test_lcov_tracks_lines_across_records (test_core.ParserTests.test_lcov_tracks_lines_across_records) ... ok
+test_nonfinite_and_negative_durations_rejected (test_core.ParserTests.test_nonfinite_and_negative_durations_rejected) ... ok
+test_parameterized_listing_and_disabled_cases (test_core.ParserTests.test_parameterized_listing_and_disabled_cases) ... ok
+test_report_distinguishes_failure_skip_and_disabled (test_core.ParserTests.test_report_distinguishes_failure_skip_and_disabled) ... ok
+test_corrupt_json_is_error (test_core.ProcessFailureTests.test_corrupt_json_is_error) ... ok
+test_exit_without_report_is_error (test_core.ProcessFailureTests.test_exit_without_report_is_error) ... ok
+test_timeout_is_not_reported_as_pass (test_core.ProcessFailureTests.test_timeout_is_not_reported_as_pass) ... ok
+test_additions_and_deletions_fall_back (test_core.SafetyTests.test_additions_and_deletions_fall_back) ... ok
+test_cmake_txt_is_not_treated_as_documentation_first (test_core.SafetyTests.test_cmake_txt_is_not_treated_as_documentation_first) ... ok
+test_existing_cpp_edit_uses_coverage (test_core.SafetyTests.test_existing_cpp_edit_uses_coverage) ... ok
+test_headers_builds_and_unmapped_types_fall_back (test_core.SafetyTests.test_headers_builds_and_unmapped_types_fall_back) ... ok
+test_html_report_cannot_be_closed_by_embedded_data (test_core.SafetyTests.test_html_report_cannot_be_closed_by_embedded_data) ... ok
+test_failed_transaction_does_not_leave_partial_snapshot (test_core.StorageTests.test_failed_transaction_does_not_leave_partial_snapshot) ... ok
+test_foreign_keys_are_enforced (test_core.StorageTests.test_foreign_keys_are_enforced) ... ok
+test_snapshot_identity_isolates_coverage (test_core.StorageTests.test_snapshot_identity_isolates_coverage) ... ok
+test_baseline_collection (test_integration.CompiledIntegrationTests.test_baseline_collection) ... ok
+test_dirty_source_is_rejected (test_integration.CompiledIntegrationTests.test_dirty_source_is_rejected) ... ok
+test_headers_use_full_fallback (test_integration.CompiledIntegrationTests.test_headers_use_full_fallback) ... ok
+test_indirect_failure_is_selected_and_executed (test_integration.CompiledIntegrationTests.test_indirect_failure_is_selected_and_executed) ... ok
+test_source_line_shift_does_not_break_file_selection (test_integration.CompiledIntegrationTests.test_source_line_shift_does_not_break_file_selection) ... ok
+test_stale_base_snapshot_cannot_select_subset (test_integration.CompiledIntegrationTests.test_stale_base_snapshot_cannot_select_subset) ... ok
+test_unmapped_file_with_spaces_uses_full_fallback (test_integration.CompiledIntegrationTests.test_unmapped_file_with_spaces_uses_full_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 8.518s
+
+OK
+
+Browser verification
+127.0.0.1 - - [10/Dec/2026 03:19:12] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 03:19:12] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 03:19:12] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 03:19:12] "GET /data.json HTTP/1.1" 200 -
+{
+  "checks": [
+    "view:runs",
+    "view:impact",
+    "view:coverage",
+    "view:analytics",
+    "view:environment",
+    "view:overview",
+    "status-filter",
+    "search",
+    "keyboard-run-inspection",
+    "theme-toggle",
+    "export-json",
+    "import-roundtrip",
+    "invalid-import-preserves-data",
+    "layout:390",
+    "layout:768",
+    "layout:1440",
+    "offline-html"
+  ],
+  "count": 17,
+  "javascript_errors": []
+}

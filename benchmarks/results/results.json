@@ -1,0 +1,1176 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T03:14:52.903480+00:00",
+  "fixture": "included telemetry fixture",
+  "google_test": "v1.15.2",
+  "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+  "workers": 2,
+  "baseline_runs": 25,
+  "coverage_index_ms": 492.4232379999012,
+  "environment": {
+    "runner": "codex-debian13",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 9,
+    "cpu_quota": null,
+    "python": "3.12.16"
+  },
+  "build": {
+    "CMAKE_BUILD_TYPE": "Debug",
+    "CMAKE_CXX_COMPILER": "/home/agent/.clang-tool-chain/clang/linux/x86_64/bin/clang++",
+    "CMAKE_CXX_COMPILER_AR": "/home/agent/.clang-tool-chain/clang/linux/x86_64/bin/llvm-ar",
+    "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS": "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND",
+    "CMAKE_CXX_COMPILER_RANLIB": "/home/agent/.clang-tool-chain/clang/linux/x86_64/bin/llvm-ranlib",
+    "CMAKE_CXX_FLAGS": " -fprofile-instr-generate -fcoverage-mapping -O0 -g",
+    "CMAKE_CXX_FLAGS_DEBUG": "-g",
+    "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g -DNDEBUG",
+    "CMAKE_CXX_COMPILER-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_AR-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_RANLIB-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_DEBUG-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+    "CMAKE_GENERATOR": "Ninja",
+    "CMAKE_GENERATOR_INSTANCE": "",
+    "CMAKE_GENERATOR_PLATFORM": "",
+    "CMAKE_GENERATOR_TOOLSET": "",
+    "compiler_version": "clang version 21.1.5 (https://github.com/llvm/llvm-project 8e2cd28cd4ba46613a46467b0c91b1cabead26cd)"
+  },
+  "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 benchmarks/mutate_eval.py --compiler /home/agent/.clang-tool-chain/clang/linux/x86_64/bin/clang++ --llvm-cov /workspace/scratch/b2985186c492/tmp/llvm/root/usr/lib/llvm-21/bin/llvm-cov --llvm-profdata /workspace/scratch/b2985186c492/tmp/llvm/root/usr/lib/llvm-21/bin/llvm-profdata --gtest-source /workspace/scratch/b2985186c492/tmp/deps/googletest-1.15.2 --runner-id codex-debian13 --out benchmarks/results --site docs",
+  "manual_map": {
+    "src/limits.cpp": [
+      "Limits"
+    ],
+    "src/statistics.cpp": [
+      "Statistics"
+    ],
+    "src/trace.cpp": [
+      "Trace",
+      "Replay"
+    ],
+    "src/text.cpp": [
+      "Text"
+    ],
+    "include/telemetry.hpp": [
+      "Limits",
+      "Statistics",
+      "Trace",
+      "Text",
+      "Replay"
+    ],
+    "CMakeLists.txt": [
+      "Limits",
+      "Statistics",
+      "Trace",
+      "Text",
+      "Replay"
+    ]
+  },
+  "mutations": [
+    {
+      "name": "exclusive-limit",
+      "category": "logic",
+      "file": "src/limits.cpp",
+      "old": "std::abs(value) <= limit",
+      "new": "std::abs(value) < limit"
+    },
+    {
+      "name": "reject-positive-limits",
+      "category": "logic",
+      "file": "src/limits.cpp",
+      "old": "limit >= 0",
+      "new": "limit < 0"
+    },
+    {
+      "name": "negative-value-escape",
+      "category": "indirect",
+      "file": "src/limits.cpp",
+      "old": "std::abs(value) <= limit",
+      "new": "value <= limit"
+    },
+    {
+      "name": "wrong-clamp-bound",
+      "category": "logic",
+      "file": "src/limits.cpp",
+      "old": "return std::clamp(value, lower, upper);",
+      "new": "return lower;"
+    },
+    {
+      "name": "wrong-average-divisor",
+      "category": "logic",
+      "file": "src/statistics.cpp",
+      "old": "/ values.size();",
+      "new": "/ (values.size() + 1);"
+    },
+    {
+      "name": "minimum-instead-of-peak",
+      "category": "logic",
+      "file": "src/statistics.cpp",
+      "old": "std::max_element",
+      "new": "std::min_element"
+    },
+    {
+      "name": "add-trace-neighbors",
+      "category": "logic",
+      "file": "src/trace.cpp",
+      "old": "static_cast<std::int64_t>(values[i]) - values[i - 1]",
+      "new": "static_cast<std::int64_t>(values[i]) + values[i - 1]"
+    },
+    {
+      "name": "skip-first-difference",
+      "category": "logic",
+      "file": "src/trace.cpp",
+      "old": "std::size_t i = 1",
+      "new": "std::size_t i = 2"
+    },
+    {
+      "name": "invert-indirect-limit",
+      "category": "indirect",
+      "file": "src/trace.cpp",
+      "old": "if (!within_limit(value, limit))",
+      "new": "if (within_limit(value, limit))"
+    },
+    {
+      "name": "accept-trailing-text",
+      "category": "logic",
+      "file": "src/text.cpp",
+      "old": "parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()",
+      "new": "parsed.ec != std::errc{}"
+    },
+    {
+      "name": "multiply-normalization",
+      "category": "header",
+      "file": "include/telemetry.hpp",
+      "old": "return value / scale;",
+      "new": "return value * scale;"
+    },
+    {
+      "name": "exclusive-alarm",
+      "category": "header",
+      "file": "include/telemetry.hpp",
+      "old": "return value >= 80;",
+      "new": "return value > 80;"
+    },
+    {
+      "name": "move-alarm-threshold",
+      "category": "header",
+      "file": "include/telemetry.hpp",
+      "old": "return value >= 80;",
+      "new": "return value >= 90;"
+    },
+    {
+      "name": "changed-compile-definition",
+      "category": "configuration",
+      "file": "CMakeLists.txt",
+      "old": "add_library(telemetry",
+      "new": "add_compile_definitions(TESTSCOPE_MUTATED_CONFIG)\nadd_library(telemetry"
+    },
+    {
+      "name": "configuration-failure",
+      "category": "build-failure",
+      "file": "CMakeLists.txt",
+      "old": "project(testscope_telemetry LANGUAGES CXX)",
+      "new": "project(testscope_telemetry LANGUAGES CXX)\nmessage(FATAL_ERROR \"Injected benchmark configuration failure\")"
+    }
+  ],
+  "coverage": {
+    "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+    "commit_sha": "f2d127441f516e076e33e7a127c62a578ca214ec",
+    "files": 6,
+    "line_suite_links": 131
+  },
+  "results": [
+    {
+      "name": "exclusive-limit",
+      "category": "logic",
+      "file": "src/limits.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "c1c4105578592ad8952948e30564390e49ad375e",
+      "build_status": "PASS",
+      "build_ms": 397.92434299943125,
+      "selection_ms": 113.42771599993284,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "c1c4105578592ad8952948e30564390e49ad375e",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/limits.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Replay.*"
+        }
+      },
+      "full": {
+        "run_id": "e79a1efca99d453fb3143bde8c0b6b2f",
+        "status": "FAIL",
+        "wall_ms": 54.82228800065059,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "4c9d3022fda9444fba4c4cd4e337bc32",
+        "status": "FAIL",
+        "wall_ms": 7.105138000042643,
+        "suites": 1,
+        "tests": 4
+      },
+      "automated": {
+        "run_id": "de49eb0b112b43959717d9ba0090f119",
+        "status": "FAIL",
+        "wall_ms": 7.086718999744335,
+        "suites": 2,
+        "tests": 7
+      }
+    },
+    {
+      "name": "reject-positive-limits",
+      "category": "logic",
+      "file": "src/limits.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "aaa4291b859f65e6e4f853d5f11d2f076567cd66",
+      "build_status": "PASS",
+      "build_ms": 382.4004239995702,
+      "selection_ms": 109.60769099983736,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "aaa4291b859f65e6e4f853d5f11d2f076567cd66",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/limits.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Replay.*"
+        }
+      },
+      "manual": {
+        "run_id": "4308967798a24587b4784c4160c3edd0",
+        "status": "FAIL",
+        "wall_ms": 6.584079999811365,
+        "suites": 1,
+        "tests": 4
+      },
+      "automated": {
+        "run_id": "4b8e186f9bfc4a378735104a0c482b5e",
+        "status": "FAIL",
+        "wall_ms": 7.1731190000718925,
+        "suites": 2,
+        "tests": 7
+      },
+      "full": {
+        "run_id": "09e59d0f95c542fe9316401097352eef",
+        "status": "FAIL",
+        "wall_ms": 71.25953200011281,
+        "suites": 5,
+        "tests": 18
+      }
+    },
+    {
+      "name": "negative-value-escape",
+      "category": "indirect",
+      "file": "src/limits.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "ecf2a1a61cef3e840830c55aaffc06ce26bb80d3",
+      "build_status": "PASS",
+      "build_ms": 413.9368750002177,
+      "selection_ms": 114.46101000001363,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "ecf2a1a61cef3e840830c55aaffc06ce26bb80d3",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/limits.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Replay.*"
+        }
+      },
+      "automated": {
+        "run_id": "d80fa2eef67e4858bf33e9df2bd5d8fb",
+        "status": "FAIL",
+        "wall_ms": 7.662512999559112,
+        "suites": 2,
+        "tests": 7
+      },
+      "full": {
+        "run_id": "aab17fe92ec34fc08dfda2cd170e2566",
+        "status": "FAIL",
+        "wall_ms": 57.7500389999841,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "e3e698cf494648a29f00d1dd1183054a",
+        "status": "PASS",
+        "wall_ms": 6.693119000374281,
+        "suites": 1,
+        "tests": 4
+      }
+    },
+    {
+      "name": "wrong-clamp-bound",
+      "category": "logic",
+      "file": "src/limits.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "53ee5564588b00fe728d9d6bb59b54468c3d2893",
+      "build_status": "PASS",
+      "build_ms": 395.9830639996653,
+      "selection_ms": 116.93881900009728,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "53ee5564588b00fe728d9d6bb59b54468c3d2893",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/limits.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": [
+              "Executed src/limits.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Replay.*"
+        }
+      },
+      "full": {
+        "run_id": "76a07028292d487ea7f7a21a396252a6",
+        "status": "FAIL",
+        "wall_ms": 53.124460000617546,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "a564ff23b12849a1bd696c0f712c1627",
+        "status": "FAIL",
+        "wall_ms": 7.0407800003522425,
+        "suites": 1,
+        "tests": 4
+      },
+      "automated": {
+        "run_id": "9dadda63253c4975b650b01faa0f37aa",
+        "status": "FAIL",
+        "wall_ms": 7.692717999816523,
+        "suites": 2,
+        "tests": 7
+      }
+    },
+    {
+      "name": "wrong-average-divisor",
+      "category": "logic",
+      "file": "src/statistics.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "ffebfa6a61a7aa54b1b889e1b0c2d7d06e25f575",
+      "build_status": "PASS",
+      "build_ms": 398.1319730000905,
+      "selection_ms": 115.85927000032825,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "ffebfa6a61a7aa54b1b889e1b0c2d7d06e25f575",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/statistics.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Statistics",
+            "reasons": [
+              "Executed src/statistics.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Statistics.*"
+        }
+      },
+      "manual": {
+        "run_id": "3cf5f763f30148e7b02eb8579a0abdf3",
+        "status": "FAIL",
+        "wall_ms": 50.356058000033954,
+        "suites": 1,
+        "tests": 4
+      },
+      "automated": {
+        "run_id": "52aa7f244069468082adc3c07466d1d9",
+        "status": "FAIL",
+        "wall_ms": 50.6981309999901,
+        "suites": 1,
+        "tests": 4
+      },
+      "full": {
+        "run_id": "6ccd90e40d894eb8a769bd67350abc77",
+        "status": "FAIL",
+        "wall_ms": 82.99882400024217,
+        "suites": 5,
+        "tests": 18
+      }
+    },
+    {
+      "name": "minimum-instead-of-peak",
+      "category": "logic",
+      "file": "src/statistics.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "f59b1eb88d59934c3f28729b39e80ce8889c0927",
+      "build_status": "PASS",
+      "build_ms": 362.0522620003612,
+      "selection_ms": 113.73861500032945,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "f59b1eb88d59934c3f28729b39e80ce8889c0927",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/statistics.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Statistics",
+            "reasons": [
+              "Executed src/statistics.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Statistics.*"
+        }
+      },
+      "automated": {
+        "run_id": "ef837a2bb8ae4e20abc39117a6015459",
+        "status": "FAIL",
+        "wall_ms": 50.76848799944855,
+        "suites": 1,
+        "tests": 4
+      },
+      "full": {
+        "run_id": "d53631fa4b014f7493198b6182bc8881",
+        "status": "FAIL",
+        "wall_ms": 61.44998699983262,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "63e2129d155f452299e7f47d7c78e0c9",
+        "status": "FAIL",
+        "wall_ms": 53.58148599952983,
+        "suites": 1,
+        "tests": 4
+      }
+    },
+    {
+      "name": "add-trace-neighbors",
+      "category": "logic",
+      "file": "src/trace.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "2c2ac7d6fbbd86d195d170a1f091a93724ab953e",
+      "build_status": "PASS",
+      "build_ms": 349.76496799936285,
+      "selection_ms": 112.83210000055988,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "2c2ac7d6fbbd86d195d170a1f091a93724ab953e",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/trace.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": [
+              "Executed src/trace.cpp at the base revision"
+            ]
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Trace",
+            "reasons": [
+              "Executed src/trace.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Replay.*:Trace.*"
+        }
+      },
+      "full": {
+        "run_id": "e9d2be8b0c594ce1885064f2874fc9e3",
+        "status": "FAIL",
+        "wall_ms": 61.39988499944593,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "51c4e4a16e404a61bfdef29f8bafa254",
+        "status": "FAIL",
+        "wall_ms": 37.33183500025916,
+        "suites": 2,
+        "tests": 7
+      },
+      "automated": {
+        "run_id": "5b4ee44ceb02467a9bd4b437918935bd",
+        "status": "FAIL",
+        "wall_ms": 36.466727000515675,
+        "suites": 2,
+        "tests": 7
+      }
+    },
+    {
+      "name": "skip-first-difference",
+      "category": "logic",
+      "file": "src/trace.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "3829d6fe23b56b899ad321aae7d74560d40883d0",
+      "build_status": "PASS",
+      "build_ms": 389.7923439999431,
+      "selection_ms": 150.92132999961905,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "3829d6fe23b56b899ad321aae7d74560d40883d0",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/trace.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": [
+              "Executed src/trace.cpp at the base revision"
+            ]
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Trace",
+            "reasons": [
+              "Executed src/trace.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Replay.*:Trace.*"
+        }
+      },
+      "manual": {
+        "run_id": "0fb8addace824d039d0502deea9656bf",
+        "status": "FAIL",
+        "wall_ms": 39.00968099969759,
+        "suites": 2,
+        "tests": 7
+      },
+      "automated": {
+        "run_id": "022e850e5e6540f0b969114bc02b7727",
+        "status": "FAIL",
+        "wall_ms": 29.595910999887565,
+        "suites": 2,
+        "tests": 7
+      },
+      "full": {
+        "run_id": "cea1c0a708814df6b0da1c7bd1519835",
+        "status": "FAIL",
+        "wall_ms": 57.445618999736325,
+        "suites": 5,
+        "tests": 18
+      }
+    },
+    {
+      "name": "invert-indirect-limit",
+      "category": "indirect",
+      "file": "src/trace.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "ab4c490de9ee6bc306c0c89b01ba0b9e0821c573",
+      "build_status": "PASS",
+      "build_ms": 351.8777549998049,
+      "selection_ms": 115.33721199975844,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "ab4c490de9ee6bc306c0c89b01ba0b9e0821c573",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/trace.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": [
+              "Executed src/trace.cpp at the base revision"
+            ]
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Trace",
+            "reasons": [
+              "Executed src/trace.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Replay.*:Trace.*"
+        }
+      },
+      "automated": {
+        "run_id": "aa8019d3545d4a7980deb8a25f25ad7b",
+        "status": "FAIL",
+        "wall_ms": 32.71583100013231,
+        "suites": 2,
+        "tests": 7
+      },
+      "full": {
+        "run_id": "f73c939ee515454ea022d045fe87228e",
+        "status": "FAIL",
+        "wall_ms": 64.36444199971447,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "9e1c0c6daccc4ec5814abf392f249221",
+        "status": "FAIL",
+        "wall_ms": 30.058495000048424,
+        "suites": 2,
+        "tests": 7
+      }
+    },
+    {
+      "name": "accept-trailing-text",
+      "category": "logic",
+      "file": "src/text.cpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "0b7915454794bb4ca94f2ac601d9eaae7e668d78",
+      "build_status": "PASS",
+      "build_ms": 361.0104580002371,
+      "selection_ms": 113.99065799923846,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "0b7915454794bb4ca94f2ac601d9eaae7e668d78",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": false,
+        "reasons": [
+          "Selected suites that executed the changed source files at the base revision."
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "src/text.cpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Text",
+            "reasons": [
+              "Executed src/text.cpp at the base revision"
+            ]
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "snapshot_id": "a00c963e015f43fc8097f11f3113138c",
+        "filters": {
+          "build-cov/telemetry_tests": "Text.*"
+        }
+      },
+      "full": {
+        "run_id": "c4093243b1b84bc69acd9ea561547d77",
+        "status": "FAIL",
+        "wall_ms": 54.87710099987453,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "ab717b2b7d3543b1b81833ff45fa3a27",
+        "status": "FAIL",
+        "wall_ms": 13.838947000294866,
+        "suites": 1,
+        "tests": 3
+      },
+      "automated": {
+        "run_id": "2bac2ed799764ab999e778550b06b0ea",
+        "status": "FAIL",
+        "wall_ms": 13.984123999762232,
+        "suites": 1,
+        "tests": 3
+      }
+    },
+    {
+      "name": "multiply-normalization",
+      "category": "header",
+      "file": "include/telemetry.hpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "18315ceac147b3801681e0d2bee793c914e7e16d",
+      "build_status": "PASS",
+      "build_ms": 1231.0989679999693,
+      "selection_ms": 112.3170270002447,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "18315ceac147b3801681e0d2bee793c914e7e16d",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": true,
+        "reasons": [
+          "Header change; version 0.1 uses full-suite fallback: include/telemetry.hpp"
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "include/telemetry.hpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Statistics",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Trace",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Text",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": []
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Statistics.*:Trace.*:Text.*:Replay.*"
+        }
+      },
+      "manual": {
+        "run_id": "31364a0471de432dad3585c3a5c8608f",
+        "status": "FAIL",
+        "wall_ms": 53.7943669996821,
+        "suites": 5,
+        "tests": 18
+      },
+      "automated": {
+        "run_id": "ef563025761345a69f3968aa8e4ea6c5",
+        "status": "FAIL",
+        "wall_ms": 55.61231399951794,
+        "suites": 5,
+        "tests": 18
+      },
+      "full": {
+        "run_id": "6cd32917c25a47b2b17fa0bdea03d857",
+        "status": "FAIL",
+        "wall_ms": 57.166685999618494,
+        "suites": 5,
+        "tests": 18
+      }
+    },
+    {
+      "name": "exclusive-alarm",
+      "category": "header",
+      "file": "include/telemetry.hpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "56410d924cbb0e1a94e4bf34fcbe0ee77f948127",
+      "build_status": "PASS",
+      "build_ms": 1209.9723030005407,
+      "selection_ms": 113.72089399992547,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "56410d924cbb0e1a94e4bf34fcbe0ee77f948127",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": true,
+        "reasons": [
+          "Header change; version 0.1 uses full-suite fallback: include/telemetry.hpp"
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "include/telemetry.hpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Statistics",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Trace",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Text",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": []
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Statistics.*:Trace.*:Text.*:Replay.*"
+        }
+      },
+      "automated": {
+        "run_id": "4ef3583fda1d41f4bd34bc4df4039063",
+        "status": "FAIL",
+        "wall_ms": 55.29112099975464,
+        "suites": 5,
+        "tests": 18
+      },
+      "full": {
+        "run_id": "8e4e04acac8f493c889eb7551d5f210c",
+        "status": "FAIL",
+        "wall_ms": 55.34745500062854,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "e98d771a9f6544fab2e58ec38e2c6a8a",
+        "status": "FAIL",
+        "wall_ms": 54.18755099981354,
+        "suites": 5,
+        "tests": 18
+      }
+    },
+    {
+      "name": "move-alarm-threshold",
+      "category": "header",
+      "file": "include/telemetry.hpp",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "922509a188bcd6b9d88296c65d7ccaf9664f2a91",
+      "build_status": "PASS",
+      "build_ms": 1172.109410000303,
+      "selection_ms": 117.68921200018667,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "922509a188bcd6b9d88296c65d7ccaf9664f2a91",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": true,
+        "reasons": [
+          "Header change; version 0.1 uses full-suite fallback: include/telemetry.hpp"
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "include/telemetry.hpp"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Statistics",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Trace",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Text",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": []
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Statistics.*:Trace.*:Text.*:Replay.*"
+        }
+      },
+      "full": {
+        "run_id": "fe221cc489044b918da4e206d157687d",
+        "status": "FAIL",
+        "wall_ms": 54.37461600013194,
+        "suites": 5,
+        "tests": 18
+      },
+      "manual": {
+        "run_id": "ce1834bfcf2149feaea1873a58fdefbd",
+        "status": "FAIL",
+        "wall_ms": 55.343438999443606,
+        "suites": 5,
+        "tests": 18
+      },
+      "automated": {
+        "run_id": "008e66bf70d2413db6cf939b68fbfa8d",
+        "status": "FAIL",
+        "wall_ms": 53.473324999686156,
+        "suites": 5,
+        "tests": 18
+      }
+    },
+    {
+      "name": "changed-compile-definition",
+      "category": "configuration",
+      "file": "CMakeLists.txt",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "92c33706833535111cdfb0db6cd91b8fa52c3f44",
+      "build_status": "PASS",
+      "build_ms": 1342.4493449992951,
+      "selection_ms": 108.31266099921777,
+      "plan": {
+        "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+        "head": "92c33706833535111cdfb0db6cd91b8fa52c3f44",
+        "repo_id": "file:///tmp/testscope-benchmark-6vo88p3c/telemetry-fixture",
+        "full": true,
+        "reasons": [
+          "Build or configuration change: CMakeLists.txt"
+        ],
+        "changed_files": [
+          {
+            "status": "M",
+            "path": "CMakeLists.txt"
+          }
+        ],
+        "selected": [
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Limits",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Statistics",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Trace",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Text",
+            "reasons": []
+          },
+          {
+            "binary": "build-cov/telemetry_tests",
+            "suite": "Replay",
+            "reasons": []
+          }
+        ],
+        "total_suites": 5,
+        "granularity": "file",
+        "filters": {
+          "build-cov/telemetry_tests": "Limits.*:Statistics.*:Trace.*:Text.*:Replay.*"
+        }
+      },
+      "manual": {
+        "run_id": "45702d1387d7487fabab6c4292c1689c",
+        "status": "FAIL",
+        "wall_ms": 54.917864999879384,
+        "suites": 5,
+        "tests": 18
+      },
+      "automated": {
+        "run_id": "f7be8ebdb0b84e07b788845d0184372d",
+        "status": "FAIL",
+        "wall_ms": 54.15402400012681,
+        "suites": 5,
+        "tests": 18
+      },
+      "full": {
+        "run_id": "77a4661874eb41b98f42c38dfb3a7d69",
+        "status": "FAIL",
+        "wall_ms": 53.87688300015725,
+        "suites": 5,
+        "tests": 18
+      }
+    },
+    {
+      "name": "configuration-failure",
+      "category": "build-failure",
+      "file": "CMakeLists.txt",
+      "base": "f2d127441f516e076e33e7a127c62a578ca214ec",
+      "head": "5de7753839ceea9840aff08f2868d25c5bc9ea2f",
+      "build_status": "ERROR",
+      "build_ms": 100.90212900013285,
+      "build_log": "[0/1] Re-running CMake...\n-- Configuring incomplete, errors occurred!\nFAILED: [code=1] build.ninja /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googlemock/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googletest/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googlemock/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googletest/CTestTestfile.cmake \n/home/agent/.local/lib/python3.12/site-packages/cmake/data/bin/cmake --regenerate-during-build -S/tmp/testscope-benchmark-6vo88p3c/telemetry-fixture -B/tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov\nCMake Error at CMakeLists.txt:3 (message):\n  Injected benchmark configuration failure\n\n\nninja: error: rebuilding 'build.ninja': subcommand failed\n"
+    }
+  ],
+  "limitations": [
+    "Artificial mutations in one small fixture, not historical production bugs.",
+    "One execution per strategy per mutation; timings are noisy.",
+    "Test wall times exclude builds, selection, and coverage indexing; overheads are recorded separately."
+  ]
+}
