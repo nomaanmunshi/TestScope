@@ -25,12 +25,12 @@ const paths = {
   external: '<path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/>',
 };
 const views = {
-  overview: ["YOUR TEST WORKSPACE", "Your tests.\nIn full view", "Explore run history, trace coverage, and understand every test selection."],
-  runs: ["EVERY EXECUTION, ACCOUNTED FOR", "A record of every run", "Inspect test outcomes, process failures, and the original execution logs."],
-  impact: ["CHANGES TO TESTS, EXPLAINED", "Select with evidence", "Base-revision coverage connects changed files to the suites that exercised them."],
-  coverage: ["SOURCE FILES TO TEST SUITES", "See what your tests touch", "Observed executed lines, grouped by source file and test suite."],
-  analytics: ["SIGNALS WORTH INVESTIGATING", "Keep your tests honest", "Inconsistent outcomes and timing changes, compared within the same environment."],
-  environment: ["MAKE THE MEASUREMENT REPEATABLE", "Context behind the numbers", "Runner identity, build configuration, and the limits of this snapshot."],
+  overview: ["Your tests.\nIn full view", "Explore run history, trace coverage, and understand every test selection."],
+  runs: ["A record of every run", "Inspect test outcomes, process failures, and the original execution logs."],
+  impact: ["Select with evidence", "Base-revision coverage connects changed files to the suites that exercised them."],
+  coverage: ["See what your tests touch", "Observed executed lines, grouped by source file and test suite."],
+  analytics: ["Keep your tests honest", "Inconsistent outcomes and timing changes, compared within the same environment."],
+  environment: ["Context behind the numbers", "Runner identity, build configuration, and the limits of this snapshot."],
 };
 let data = null;
 let repository = "";
@@ -38,6 +38,7 @@ let environment = "";
 let view = "overview";
 let query = "";
 let statusFilter = "";
+let runLimit = 20;
 let toastTimer;
 const $ = (id) => document.getElementById(id);
 const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
@@ -70,12 +71,12 @@ function metrics() {
   const passed = current.filter((item) => item.status === "PASS").length;
   const flakes = scopedFindings(data.flakes);
   const cards = [
-    ["Measured runs", runs.length, "", "runs", "Retained in this snapshot"],
-    ["Latest test outcomes", latest ? `${passed}<span class="metric-unit">/ ${current.length}</span>` : "—", "", "check", latest ? `${latest.status} · ${current.filter((item)=>item.status==='SKIPPED').length} skipped` : "No measured executions"],
-    ["Median run time", ms(median(runs.map((run) => run.wall_ms))), "ms", "clock", environment ? "Matched environment · execution only" : "All displayed environments · descriptive"],
-    ["Suspected flakes", flakes.length, "", "analytics", "Mixed outcomes · investigate before quarantine"],
+    ["Measured runs", runs.length, "", "Retained in this snapshot"],
+    ["Latest passing tests", latest ? `${passed}<span class="metric-unit">/ ${current.length}</span>` : "—", "", latest ? `${current.filter((item)=>item.status==='FAIL').length} failed · ${current.filter((item)=>item.status==='SKIPPED').length} skipped · run ${latest.status}` : "No measured executions"],
+    ["Median run time", ms(median(runs.map((run) => run.wall_ms))), "ms", environment ? "Matched environment · execution only" : "All displayed environments · descriptive"],
+    ["Suspected flakes", flakes.length, "", "Mixed outcomes · investigate before quarantine"],
   ];
-  return `<div class="metrics">${cards.map(([label,value,unit,name,note]) => `<article class="metric"><div class="metric-top"><span>${label}</span><span class="metric-icon">${icon(name,14)}</span></div><div class="metric-value">${value}${unit ? `<span class="metric-unit">${unit}</span>` : ""}</div><div class="metric-bottom">${escape(note)}</div></article>`).join("")}</div>`;
+  return `<div class="metrics">${cards.map(([label,value,unit,note]) => `<article class="metric"><div class="metric-top"><span>${label}</span></div><div class="metric-value">${value}${unit ? `<span class="metric-unit">${unit}</span>` : ""}</div><div class="metric-bottom">${escape(note)}</div></article>`).join("")}</div>`;
 }
 
 function timelinePlot(runs, width) {
@@ -108,36 +109,23 @@ function impactCard() {
   const plan = selectedRun?.selection;
   const selected = plan ? plan.selected.length : null;
   const total = plan?.total_suites;
-  const skipped = total ? (total-selected)/total : 0;
   const snapshot = latestSnapshot();
-  return `<section class="panel"><div class="panel-head"><h2>Change-aware testing</h2><span class="pill orange">${plan ? (plan.full ? "Full fallback":"File coverage") : "No selection yet"}</span></div><p class="panel-sub">Selection is explained, never assumed.</p><div class="impact-body"><div class="impact-visual"><div class="donut"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" fill="none" stroke="var(--soft)" stroke-width="8"/>${skipped>0 ? `<circle cx="50" cy="50" r="39" fill="none" stroke="var(--accent)" stroke-width="8" stroke-dasharray="${skipped*245} 245" stroke-linecap="round"/>` : ""}</svg><div class="donut-label">${plan ? Math.round(skipped*100)+"%":"—"}<small>suites omitted</small></div></div><div class="impact-copy"><h3>${plan ? `${selected} of ${total} suites selected` : "Awaiting a code change"}</h3><p>${plan ? `Base ${escape(short(plan.base))} → ${escape(short(plan.head))}` : "Index coverage, then compare revisions."}</p><a class="text-link" href="#impact">See selection details ${icon("arrow",12)}</a></div></div><div class="mini-stat"><span>Coverage snapshot</span><span class="mono">${snapshot ? escape(short(snapshot.commit_sha)) : "Not indexed"}</span></div><div class="mini-stat"><span>Selection level</span><span>Source file</span></div><div class="safety-note">${icon("shield",13)}<span>Headers, configuration, and unmapped changes trigger a full run.</span></div></div></section>`;
+  return `<section class="panel"><div class="panel-head"><h2>Change-aware testing</h2><span class="pill orange">${plan ? (plan.full ? "Full fallback":"File coverage") : "No selection yet"}</span></div><div class="impact-body"><div class="selection-count">${plan ? `${selected}<span> / ${total}</span>` : "—"}</div><p class="selection-label">${plan ? "suites selected" : "Awaiting a code change"}</p><p class="selection-revision mono">${plan ? `${escape(short(plan.base))} → ${escape(short(plan.head))}` : "Index coverage, then compare revisions."}</p><a class="text-link" href="#impact">See selection details ${icon("arrow",14)}</a><div class="mini-stat"><span>Coverage snapshot</span><span class="mono">${snapshot ? escape(short(snapshot.commit_sha)) : "Not indexed"}</span></div><div class="mini-stat"><span>Selection level</span><span>Source file</span></div><div class="safety-note">${icon("shield",16)}<span>Headers, configuration, and unmapped changes trigger a full run.</span></div></div></section>`;
 }
 
 function runTable(limit) {
   let runs = scopedRuns().filter((run)=>(!statusFilter || run.status===statusFilter) && `${run.commit_sha} ${run.run_id} ${run.branch} ${run.status}`.toLowerCase().includes(query.toLowerCase()));
   const total = runs.length;
-  runs = runs.slice(0, limit || 100);
+  runs = runs.slice(0, limit || runLimit);
   const body = runs.map((run)=>{
     const processes = data.processes.filter((item)=>item.run_id===run.run_id);
-    return `<tr data-run="${escape(run.run_id)}" tabindex="0" role="button" aria-label="Inspect run ${escape(short(run.run_id))}"><td><div class="run-name">Run ${escape(short(run.run_id))}</div><div class="run-sub">${run.selection ? "Selected suites":"Full collection"}</div></td><td>${badge(run.status)}</td><td><span class="mono commit">${escape(short(run.commit_sha))}</span></td><td>${escape(run.branch)}</td><td>${processes.length}<span class="muted"> suites</span></td><td class="mono">${ms(run.wall_ms)} <span class="muted">ms</span></td><td class="muted">${escape(date(run.started_at))}</td><td class="row-arrow">${icon("arrow",12)}</td></tr>`;
+    return `<tr data-run="${escape(run.run_id)}"><td><button class="run-link" aria-label="Inspect run ${escape(short(run.run_id))}">Run ${escape(short(run.run_id))}</button><div class="run-sub">${run.selection ? "Selected suites":"Full collection"}</div></td><td>${badge(run.status)}</td><td><span class="mono commit">${escape(short(run.commit_sha))}</span></td><td>${escape(run.branch)}</td><td>${processes.length}<span class="muted"> suites</span></td><td class="mono">${ms(run.wall_ms)} <span class="muted">ms</span></td><td class="muted">${escape(date(run.started_at))}</td><td class="row-arrow">${icon("arrow",12)}</td></tr>`;
   }).join("");
-  return `<section class="panel table-panel"><div class="table-toolbar"><h2>${limit ? "Recent test runs":"Test runs"}<small>${total} results</small></h2><div class="table-tools"><label class="search-wrap">${icon("search",13)}<input id="run-search" placeholder="Search runs…" aria-label="Search runs" value="${escape(query)}"></label><select class="filter-select" id="status-filter" aria-label="Filter by status">${["","PASS","FAIL","ERROR"].map((value)=>`<option value="${value}" ${value===statusFilter?"selected":""}>${value || "All statuses"}</option>`).join("")}</select></div></div><div class="table-scroll"><table><thead><tr><th>RUN</th><th>STATUS</th><th>COMMIT</th><th>BRANCH</th><th>EXECUTED</th><th>WALL TIME</th><th>STARTED</th><th></th></tr></thead><tbody>${body || '<tr><td colspan="8">No matching measured runs.</td></tr>'}</tbody></table></div><div class="table-foot"><span>Showing ${runs.length} of ${total} runs · newest first</span>${limit ? '<a href="#runs" class="text-link">View all runs →</a>' : "<span>Open a run to inspect its evidence</span>"}</div></section>`;
+  return `<section class="panel table-panel"><div class="table-toolbar"><h2>${limit ? "Recent test runs":"Test runs"}<small>${total} results</small></h2><div class="table-tools"><label class="search-wrap">${icon("search",13)}<input id="run-search" placeholder="Search runs…" aria-label="Search runs" value="${escape(query)}"></label><select class="filter-select" id="status-filter" aria-label="Filter by status">${["","PASS","FAIL","ERROR","TIMEOUT"].map((value)=>`<option value="${value}" ${value===statusFilter?"selected":""}>${value || "All statuses"}</option>`).join("")}</select></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable test data"><table><thead><tr><th>RUN</th><th>STATUS</th><th>COMMIT</th><th>BRANCH</th><th>EXECUTED</th><th>WALL TIME</th><th>STARTED</th><th></th></tr></thead><tbody>${body || '<tr><td colspan="8">No matching measured runs.</td></tr>'}</tbody></table></div><div class="table-foot"><span>Showing ${runs.length} of ${total} runs · newest first</span>${limit ? '<a href="#runs" class="text-link">View all runs →</a>' : (runs.length<total ? '<button class="text-link" data-action="more-runs">Show more runs ↓</button>' : "<span>Open a run to inspect its evidence</span>")}</div></section>`;
 }
 
-function insights() {
-  const snapshot = latestSnapshot();
-  const files = snapshot ? new Set(data.coverage.filter((c)=>c.snapshot_id===snapshot.snapshot_id).map((c)=>c.source_file)).size : 0;
-  const changes = scopedFindings(data.timings).filter((item)=>item.flagged).length;
-  const cards = [
-    ["coverage",`${files} files mapped`,"Executed lines are linked to their test suites.","coverage"],
-    ["analytics",`${changes} timing warnings`,"20 baseline runs compared with 5 recent runs.","analytics"],
-    ["shield","Conservative by default","Uncertain selection falls back to the full suite.","impact"],
-  ];
-  return `<div class="insight-strip">${cards.map(([name,title,copy,target])=>`<a class="insight" href="#${target}"><span class="insight-icon">${icon(name,16)}</span><div><h3>${escape(title)}</h3><p>${escape(copy)}</p></div></a>`).join("")}</div>`;
-}
-
-function sectionHeading(number, title, note) {
-  return `<div class="section-heading"><h2><span class="section-number">${number}</span>${title}</h2><p>${note}</p></div>`;
+function sectionHeading(title, note) {
+  return `<div class="section-heading"><h2>${title}</h2><p>${note}</p></div>`;
 }
 
 function windowChrome(title) {
@@ -157,7 +145,7 @@ function evidenceCards() {
   const tests = latest ? data.executions.filter((item)=>item.run_id===latest.run_id) : [];
   const suites = latest ? data.processes.filter((item)=>item.run_id===latest.run_id).length : 0;
   const preview = latest ? `<div class="run-preview-heading"><span>Run ${escape(short(latest.run_id))}</span>${badge(latest.status)}</div><div class="run-preview-code">commit <strong>${escape(short(latest.commit_sha))}</strong><br>suites <strong>${suites}</strong> &nbsp; tests <strong>${tests.length}</strong><br>wall &nbsp; <strong>${ms(latest.wall_ms)} ms</strong></div><div class="run-preview-footer">${icon("check",11)} Original process logs retained</div>` : '<div class="run-preview-code">No recorded execution.</div>';
-  return `<div class="showcase-grid"><a href="#coverage" class="showcase-card"><div class="showcase-media"><span class="showcase-index">01</span><div class="mini-window">${windowChrome("coverage / source-to-suite map")}<div class="map-preview">${mapping || '<p>No source coverage indexed.</p>'}</div></div></div><div class="showcase-content"><div class="showcase-kicker">FOLLOW THE COVERAGE</div><h3>From a source file<br>to the tests that touch it.</h3><p>Explore observed coverage and see which suites executed each file at the indexed revision.</p><div class="showcase-bottom"><span>Source files · suite links · executed lines</span><span>Open map ${icon("arrow",12)}</span></div></div></a><a href="#runs" class="showcase-card" ${latest?`data-run="${escape(latest.run_id)}"`:''}><div class="showcase-media"><span class="showcase-index">02</span><div class="mini-window">${windowChrome("runs / measured execution")}<div class="run-preview">${preview}</div></div></div><div class="showcase-content"><div class="showcase-kicker">LOOK PAST THE STATUS</div><h3>Every outcome.<br>The evidence behind it.</h3><p>Inspect individual assertions, execution timings, process errors, and the original output.</p><div class="showcase-bottom"><span>Test outcomes · raw logs · metadata</span><span>Inspect run ${icon("arrow",12)}</span></div></div></a></div>`;
+  return `<div class="showcase-grid"><a href="#coverage" class="showcase-card"><div class="showcase-media"><div class="mini-window">${windowChrome("coverage / source-to-suite map")}<div class="map-preview">${mapping || '<p>No source coverage indexed.</p>'}</div></div></div><div class="showcase-content"><h3>From a source file<br>to the tests that touch it.</h3><p>Explore observed coverage and see which suites executed each file at the indexed revision.</p><div class="showcase-bottom"><span>Source files · suite links · executed lines</span><span>Open map ${icon("arrow",12)}</span></div></div></a><a href="#runs" class="showcase-card" ${latest?`data-run="${escape(latest.run_id)}"`:''}><div class="showcase-media"><div class="mini-window">${windowChrome("runs / measured execution")}<div class="run-preview">${preview}</div></div></div><div class="showcase-content"><h3>Every outcome.<br>The evidence behind it.</h3><p>Inspect individual assertions, execution timings, process errors, and the original output.</p><div class="showcase-bottom"><span>Test outcomes · raw logs · metadata</span><span>Inspect run ${icon("arrow",12)}</span></div></div></a></div>`;
 }
 
 function overheadNote(eligible) {
@@ -169,7 +157,7 @@ function overheadNote(eligible) {
 }
 
 function table(headers, body) {
-  return `<div class="table-scroll"><table><thead><tr>${headers.map((value)=>`<th>${escape(value)}</th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${headers.length}">No matching records.</td></tr>`}</tbody></table></div>`;
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable test data"><table><thead><tr>${headers.map((value)=>`<th>${escape(value)}</th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${headers.length}">No matching records.</td></tr>`}</tbody></table></div>`;
 }
 
 function coverageView() {
@@ -228,14 +216,13 @@ function environmentView() {
   const env = run.environment;
   const block = (title, items) => `<section class="panel detail-block"><h3>${title}</h3>${items.map(([key,value])=>`<div class="kv"><span>${escape(key)}</span><span class="mono">${escape(value ?? "Not recorded")}</span></div>`).join("")}</section>`;
   const compiler = env.build?.compiler_version || "Not recorded";
-  return `<div class="detail-grid">${block("Runner",[["Identity",env.runner],["Operating system",env.os],["CPU",env.cpu],["Architecture",env.architecture],["Logical CPUs",env.logical_cpus],["Cgroup CPU quota",env.cpu_quota],["Python",env.python]])}${block("Build & collection",[["Compiler",compiler],["Build type",env.build?.CMAKE_BUILD_TYPE],["Workers",run.workers],["Build key",short(run.build_key)],["Environment key",short(run.env_key)],["Commit",short(run.commit_sha)],["Collection",run.selection ? "Selected suites":"Full suite"]])}</div><section class="panel code-card"><h3>Recorded environment</h3><p>This is the metadata captured during collection, not an inferred hardware specification.</p><pre>${escape(JSON.stringify(env,null,2))}</pre><button class="button secondary" data-action="environment">${icon("copy",13)}Inspect environment JSON</button></section><div class="notice">Version 0.1 supports CMake builds and explicitly supplied GoogleTest binaries. Coverage is configuration-specific. Headers use full-suite fallback. Historical coverage cannot guarantee every future dependency is represented.</div>`;
+  return `<div class="detail-grid">${block("Runner",[["Identity",env.runner],["Operating system",env.os],["CPU",env.cpu],["Architecture",env.architecture],["Logical CPUs",env.logical_cpus],["Cgroup CPU quota",env.cpu_quota],["Python",env.python]])}${block("Build & collection",[["Compiler",compiler],["Build type",env.build?.CMAKE_BUILD_TYPE],["Workers",run.workers],["Build key",short(run.build_key)],["Environment key",short(run.env_key)],["Commit",short(run.commit_sha)],["Collection",run.selection ? "Selected suites":"Full suite"]])}</div><section class="panel code-card"><h3>Recorded environment</h3><p>This is the metadata captured during collection, not an inferred hardware specification.</p><pre tabindex="0">${escape(JSON.stringify(env,null,2))}</pre><button class="button secondary" data-action="environment">${icon("copy",13)}Inspect environment JSON</button></section><div class="notice">Version 0.1 supports CMake builds and explicitly supplied GoogleTest binaries. Coverage is configuration-specific. Headers use full-suite fallback. Historical coverage cannot guarantee every future dependency is represented.</div>`;
 }
 
 function render() {
   if (!data) return;
   view = Object.hasOwn(views,location.hash.slice(1)) ? location.hash.slice(1) : "overview";
-  const [eyebrow,title,description] = views[view];
-  $("eyebrow").textContent=eyebrow;
+  const [title,description] = views[view];
   const lines=title.split("\n");
   $("page-title").innerHTML=lines.length>1 ? `${escape(lines[0])}<br><span class="accent-title">${escape(lines[1])}</span>` : escape(title)+"<span>.</span>";
   $("page-description").textContent=description;
@@ -244,12 +231,12 @@ function render() {
   const runs=scopedRuns();
   $("run-count").textContent=runs.length;
   $("scope-note").textContent=`${runs.length} measured runs · generated ${date(data.generated_at)}`;
-  const renderers={overview:()=>metrics()+sectionHeading("01","Execution & impact","The latest runs, with context.")+`<div class="grid-main">${timeline()}${impactCard()}</div>`+sectionHeading("02","Follow the evidence","A closer look at your test suite.")+evidenceCards()+runTable(5)+insights(),runs:()=>metrics()+runTable(),coverage:coverageView,impact:impactView,analytics:analyticsView,environment:environmentView};
+  const renderers={overview:()=>metrics()+sectionHeading("Execution & impact","The latest runs, with context.")+`<div class="grid-main">${timeline()}${impactCard()}</div>`+runTable(5)+sectionHeading("Follow the evidence","Inspect source coverage and original output.")+evidenceCards(),runs:()=>metrics()+runTable(),coverage:coverageView,impact:impactView,analytics:analyticsView,environment:environmentView};
   $("view-content").innerHTML=renderers[view]();
   refreshChart();
   const search=$("run-search");
-  if(search) search.addEventListener("input",()=>{const caret=search.selectionStart;query=search.value;render();$("run-search").focus();$("run-search").setSelectionRange(caret,caret);});
-  $("status-filter")?.addEventListener("change",(event)=>{statusFilter=event.target.value;render();});
+  if(search) search.addEventListener("input",()=>{const caret=search.selectionStart;query=search.value;runLimit=20;render();$("run-search").focus();$("run-search").setSelectionRange(caret,caret);});
+  $("status-filter")?.addEventListener("change",(event)=>{statusFilter=event.target.value;runLimit=20;render();});
 }
 
 function populateScope() {
@@ -332,7 +319,7 @@ function inspectRun(id) {
   const processes=data.processes.filter((item)=>item.run_id===id);
   const details=processes.map((process)=>{
     const tests=data.executions.filter((item)=>item.process_id===process.id);
-    return `<h3>${escape(process.suite)} ${badge(process.status)}</h3><p class="mono">${escape(process.binary)} · exit ${escape(process.exit_code ?? "not available")} · ${ms(process.wall_ms)} ms</p>${process.error?`<div class="notice">${escape(process.error)}</div>`:""}${table(["TEST","OUTCOME","DURATION"],tests.map((item)=>`<tr><td>${escape(item.name)}</td><td>${badge(item.status)}</td><td>${ms(item.duration_ms)} ms</td></tr>`).join(""))}<details><summary>Process output</summary><pre>${escape(process.stdout || "No standard output.")}</pre>${process.stderr?`<pre>${escape(process.stderr)}</pre>`:""}</details>`;
+    return `<h3>${escape(process.suite)} ${badge(process.status)}</h3><p class="mono">${escape(process.binary)} · exit ${escape(process.exit_code ?? "not available")} · ${ms(process.wall_ms)} ms</p>${process.error?`<div class="notice">${escape(process.error)}</div>`:""}${table(["TEST","OUTCOME","DURATION"],tests.map((item)=>`<tr><td>${escape(item.name)}</td><td>${badge(item.status)}</td><td>${ms(item.duration_ms)} ms</td></tr>`).join(""))}<details><summary>Process output</summary><pre tabindex="0">${escape(process.stdout || "No standard output.")}</pre>${process.stderr?`<pre tabindex="0">${escape(process.stderr)}</pre>`:""}</details>`;
   }).join("");
   showModal(`Run ${short(id)}`,`<p>Commit <span class="mono">${escape(run.commit_sha)}</span> · ${escape(date(run.started_at))} · ${ms(run.wall_ms)} ms wall time</p>${details}`);
 }
@@ -344,7 +331,7 @@ function guide() {
     ["Select and execute at the changed revision", "testscope select --repo /path/to/repo --build-dir build-cov --binary build-cov/tests --base <indexed-base-sha> --head HEAD --db results.sqlite --execute"],
     ["Export this dashboard", "testscope analyze --db results.sqlite --out report.html --site docs"],
   ];
-  showModal("CLI quick reference",`<p>Run these commands in your terminal. GitHub Pages displays exported results; it cannot execute a local C++ binary.</p>${commands.map(([title,command])=>`<h3>${title}</h3><pre>${escape(command)}</pre>`).join("")}<p>Compile coverage builds with Clang flags -fprofile-instr-generate -fcoverage-mapping. Use matching Clang, llvm-cov, and llvm-profdata major versions.</p>`);
+  showModal("CLI quick reference",`<p>Run these commands in your terminal. GitHub Pages displays exported results; it cannot execute a local C++ binary.</p>${commands.map(([title,command])=>`<h3>${title}</h3><pre tabindex="0">${escape(command)}</pre>`).join("")}<p>Compile coverage builds with Clang flags -fprofile-instr-generate -fcoverage-mapping. Use matching Clang, llvm-cov, and llvm-profdata major versions.</p>`);
 }
 
 function toast(message) {
@@ -365,10 +352,11 @@ async function load() {
   document.querySelectorAll("[data-icon]").forEach((element)=>{element.innerHTML=icon(element.dataset.icon);});
   try {document.body.classList.toggle("dark",localStorage.getItem("testscope-theme")!=="light");} catch {}
   $("theme").setAttribute("aria-pressed",document.body.classList.contains("dark"));
-  $("repository").addEventListener("change",(event)=>{repository=event.target.value;environment="";query="";populateScope();});
-  $("environment").addEventListener("change",(event)=>{environment=event.target.value;render();});
+  $("repository").addEventListener("change",(event)=>{repository=event.target.value;environment="";query="";statusFilter="";runLimit=20;populateScope();});
+  $("environment").addEventListener("change",(event)=>{environment=event.target.value;runLimit=20;render();});
   $("theme").addEventListener("click",()=>{const dark=document.body.classList.toggle("dark");$("theme").setAttribute("aria-pressed",dark);try{localStorage.setItem("testscope-theme",dark?"dark":"light");}catch{}});
   $("guide").addEventListener("click",guide);
+  document.querySelector(".mobile-guide").addEventListener("click",guide);
   $("help").addEventListener("click",()=>showModal("About this snapshot","<p>TestScope collects GoogleTest JSON and LLVM coverage, stores the evidence in SQLite, and exports this static dashboard.</p><p>Every displayed result comes from the attached snapshot. This is not a live CI connection. Imported data stays in your browser tab and is not uploaded.</p><p>Selection uses file-level coverage from an exact base revision. Unknown changes run the full suite. A smaller selection is not a guarantee of equivalent fault detection.</p>"));
   $("close-modal").addEventListener("click",()=>$("modal").close());
   $("modal").addEventListener("click",(event)=>{if(event.target===$("modal")) $("modal").close();});
@@ -376,19 +364,20 @@ async function load() {
   $("export").addEventListener("click",()=>data?download(data,"testscope-snapshot.json"):toast("No snapshot loaded."));
   $("import-file").addEventListener("change",async(event)=>{
     const file=event.target.files[0];if(!file)return;
-    const previous={data,repository,environment};
-    try {if(file.size>30*1024*1024)throw new Error("Snapshot exceeds the 30 MB browser import limit."); const imported=validateSnapshot(JSON.parse(await file.text()));data=imported;repository="";environment="";populateScope();toast("Imported "+file.name);}catch(error){data=previous.data;repository=previous.repository;environment=previous.environment;if(data)populateScope();toast(error.message);}finally{event.target.value="";}
+    const previous={data,repository,environment,query,statusFilter,runLimit};
+    try {if(file.size>30*1024*1024)throw new Error("Snapshot exceeds the 30 MB browser import limit."); const imported=validateSnapshot(JSON.parse(await file.text()));data=imported;repository="";environment="";query="";statusFilter="";runLimit=20;populateScope();toast("Imported "+file.name);}catch(error){data=previous.data;repository=previous.repository;environment=previous.environment;query=previous.query;statusFilter=previous.statusFilter;runLimit=previous.runLimit;if(data)populateScope();toast(error.message);}finally{event.target.value="";}
   });
   $("view-content").addEventListener("click",(event)=>{
     const row=event.target.closest("[data-run]");if(row){event.preventDefault();inspectRun(row.dataset.run);return;}
     const action=event.target.closest("[data-action]")?.dataset.action;
     if(action==="guide")guide();
+    if(action==="more-runs"){runLimit+=20;render();$("run-search")?.focus({preventScroll:true});}
     if(action==="download-benchmark")download(data.benchmark,"testscope-benchmark.json");
-    if(action==="environment")showModal("Environment metadata",`<pre>${escape(JSON.stringify(scopedRuns()[0]?.environment,null,2))}</pre>`);
-    if(action==="selection")showModal("Selection evidence",`<pre>${escape(JSON.stringify(scopedRuns().find((run)=>run.selection)?.selection,null,2))}</pre>`);
+    if(action==="environment")showModal("Environment metadata",`<pre tabindex="0">${escape(JSON.stringify(scopedRuns()[0]?.environment,null,2))}</pre>`);
+    if(action==="selection")showModal("Selection evidence",`<pre tabindex="0">${escape(JSON.stringify(scopedRuns().find((run)=>run.selection)?.selection,null,2))}</pre>`);
   });
   $("view-content").addEventListener("keydown",(event)=>{if((event.key==="Enter"||event.key===" ")&&event.target.matches("[data-run]")){event.preventDefault();inspectRun(event.target.dataset.run);}});
-  window.addEventListener("hashchange",()=>{query="";statusFilter="";render();window.scrollTo({top:0,behavior:"auto"});});
+  window.addEventListener("hashchange",()=>{query="";statusFilter="";runLimit=20;render();window.scrollTo({top:0,behavior:"auto"});});
   window.addEventListener("resize",refreshChart,{passive:true});
   try {
     const embedded=$("testscope-data");
