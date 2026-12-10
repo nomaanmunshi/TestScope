@@ -12,9 +12,11 @@ Reviewed on 10 December 2026. Backend behavior and measured snapshot data were r
 - Button roles replaced table-row semantics. Run names now use native buttons inside normal table rows. The inspection dialog has an accessible title.
 - Wide tables and long output blocks could not be scrolled with the keyboard. Their containers are now focusable.
 
+- Deployment could mix cached JavaScript with new HTML. Static exports now put a SHA-256 content version on each stylesheet and script URL. Inline offline reports remain self-contained. A regression check verifies that changing JavaScript changes its URL without changing the stylesheet URL.
+
 ## Verification
 
-[Recorded output](tests/frontend-verification.json): 32 functional checks passed; no page JavaScript errors. Checks include 320, 390, 768, and 1440 px layouts, both themes, keyboard inspection and scrolling, import rejection, pagination, and offline HTML export.
+[Recorded output](tests/frontend-verification.json): 33 functional checks passed; no page JavaScript errors. Checks include 320, 390, 768, and 1440 px layouts, both themes, keyboard inspection and scrolling, import rejection, pagination, and offline HTML export.
 
 Axe-core 4.11.0 reported no WCAG A/AA rule violations across six views, two widths (390 and 1440 px), and both themes: 24 screen states. This automated scan does not replace testing with a screen reader or a physical phone.
 
