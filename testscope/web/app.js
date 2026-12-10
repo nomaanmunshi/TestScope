@@ -189,7 +189,7 @@ function environmentView() {
 
 function render() {
   if (!data) return;
-  view = location.hash.slice(1) in views ? location.hash.slice(1) : "overview";
+  view = Object.hasOwn(views,location.hash.slice(1)) ? location.hash.slice(1) : "overview";
   const [eyebrow,title,description] = views[view];
   $("eyebrow").textContent=eyebrow;
   $("page-title").innerHTML=escape(title)+"<span>.</span>";
