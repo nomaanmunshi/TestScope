@@ -161,7 +161,9 @@ def main():
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"http://127.0.0.1:{server.server_port}", wait_until="networkidle")
         page.locator(".metric").first.wait_for()
-        checked = check_views(page) + check_runs(page)
+        assert "?v=" in page.locator("script[src]").get_attribute("src")
+        assert "?v=" in page.locator('link[rel="stylesheet"]').get_attribute("href")
+        checked = ["versioned-assets"] + check_views(page) + check_runs(page)
         snapshot, import_checks = check_imports(page, Path(temporary))
         checked += import_checks + check_layout(page) + check_scroll_regions(page)
         checked += check_offline(browser, snapshot, Path(temporary))
@@ -171,8 +173,8 @@ def main():
         page.set_viewport_size({"width": 640, "height": 450})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         checked.append("reflow:640")
-        assert not errors, errors
         accessibility = check_accessibility(page, os.environ["TESTSCOPE_AXE"]) if os.environ.get("TESTSCOPE_AXE") else []
+        assert not errors, errors
         print(json.dumps({"checks": checked, "count": len(checked), "accessibility_screens": accessibility, "javascript_errors": errors}, indent=2))
         browser.close()
     server.shutdown()

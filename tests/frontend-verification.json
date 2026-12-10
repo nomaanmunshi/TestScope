@@ -1,5 +1,6 @@
 {
   "checks": [
+    "versioned-assets",
     "view:runs",
     "view:impact",
     "view:coverage",
@@ -33,7 +34,7 @@
     "recorded-overhead-disclosure",
     "reflow:640"
   ],
-  "count": 32,
+  "count": 33,
   "accessibility_screens": [
     "overview:390:dark",
     "runs:390:dark",

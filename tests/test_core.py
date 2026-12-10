@@ -1,10 +1,13 @@
 import json
 import os
+import re
+import shutil
 import sqlite3
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from testscope import analyzer, coverage, db, report, runner, static_deps
 
@@ -196,6 +199,28 @@ class SafetyTests(unittest.TestCase):
             self.assertIn("\\u003c/script>",html)
             self.assertNotIn('src="./app.js"',html)
             self.assertNotIn('href="./style.css"',html)
+
+    def test_asset_versions_change_when_exported_code_changes(self):
+        source = Path(report.__file__).with_name("web")
+        snapshot = json.loads((Path(__file__).parents[1] / "docs/data.json").read_text())
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shutil.copytree(source, root / "web")
+            site = root / "site"
+            with patch.object(report, "__file__", str(root / "report.py")):
+                report.write_report(snapshot, site=site)
+                before = re.findall(r'(?:src|href)="(\./(?:app\.js|style\.css)[^"]*)"',
+                                    (site / "index.html").read_text())
+                self.assertEqual(len(before), 2)
+                self.assertTrue(all("?v=" in url for url in before))
+                script = root / "web/app.js"
+                script.write_text(script.read_text() + "\n")
+                report.write_report(snapshot, site=site)
+                after = re.findall(r'(?:src|href)="(\./(?:app\.js|style\.css)[^"]*)"',
+                                   (site / "index.html").read_text())
+                self.assertEqual(before[0], after[0])
+                self.assertNotEqual(before[1], after[1])
+                self.assertEqual((site / "app.js").read_bytes(), script.read_bytes())
 
 
 if __name__ == "__main__":
