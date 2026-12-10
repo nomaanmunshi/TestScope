@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testscope"
+version = "0.1.0"
+description = "GoogleTest collection, coverage-based selection, and test analytics"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+stats = ["scipy>=1.11,<2"]
+
+[project.scripts]
+testscope = "testscope.cli:main"
+
+[tool.setuptools.package-data]
+testscope = ["schema.sql", "web/*"]
