@@ -1,0 +1,45 @@
+name: TestScope checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TESTSCOPE_COMPILER: clang++-18
+      TESTSCOPE_LLVM_COV: llvm-cov-18
+      TESTSCOPE_LLVM_PROFDATA: llvm-profdata-18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 llvm-18 cmake ninja-build
+          python -m pip install '.[stats]'
+      - name: Run unit and compiled integration checks
+        run: python -m unittest discover -s tests -v
+      - name: Measure artificial mutations
+        run: |
+          set -o pipefail
+          mkdir -p tmp/benchmark
+          python benchmarks/mutate_eval.py --compiler clang++-18 --llvm-cov llvm-cov-18 --llvm-profdata llvm-profdata-18 --out tmp/benchmark/results --site tmp/dashboard --runner-id github-ubuntu24-clang18 | tee tmp/benchmark/run.log
+          cat tmp/benchmark/results/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: testscope-evidence
+          path: |
+            tmp/benchmark/
+            tmp/dashboard/
