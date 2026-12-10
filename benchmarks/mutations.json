@@ -1,0 +1,17 @@
+[
+  {"name":"exclusive-limit", "category":"logic", "file":"src/limits.cpp", "old":"std::abs(value) <= limit", "new":"std::abs(value) < limit"},
+  {"name":"reject-positive-limits", "category":"logic", "file":"src/limits.cpp", "old":"limit >= 0", "new":"limit < 0"},
+  {"name":"negative-value-escape", "category":"indirect", "file":"src/limits.cpp", "old":"std::abs(value) <= limit", "new":"value <= limit"},
+  {"name":"wrong-clamp-bound", "category":"logic", "file":"src/limits.cpp", "old":"return std::clamp(value, lower, upper);", "new":"return lower;"},
+  {"name":"wrong-average-divisor", "category":"logic", "file":"src/statistics.cpp", "old":"/ values.size();", "new":"/ (values.size() + 1);"},
+  {"name":"minimum-instead-of-peak", "category":"logic", "file":"src/statistics.cpp", "old":"std::max_element", "new":"std::min_element"},
+  {"name":"add-trace-neighbors", "category":"logic", "file":"src/trace.cpp", "old":"static_cast<std::int64_t>(values[i]) - values[i - 1]", "new":"static_cast<std::int64_t>(values[i]) + values[i - 1]"},
+  {"name":"skip-first-difference", "category":"logic", "file":"src/trace.cpp", "old":"std::size_t i = 1", "new":"std::size_t i = 2"},
+  {"name":"invert-indirect-limit", "category":"indirect", "file":"src/trace.cpp", "old":"if (!within_limit(value, limit))", "new":"if (within_limit(value, limit))"},
+  {"name":"accept-trailing-text", "category":"logic", "file":"src/text.cpp", "old":"parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()", "new":"parsed.ec != std::errc{}"},
+  {"name":"multiply-normalization", "category":"header", "file":"include/telemetry.hpp", "old":"return value / scale;", "new":"return value * scale;"},
+  {"name":"exclusive-alarm", "category":"header", "file":"include/telemetry.hpp", "old":"return value >= 80;", "new":"return value > 80;"},
+  {"name":"move-alarm-threshold", "category":"header", "file":"include/telemetry.hpp", "old":"return value >= 80;", "new":"return value >= 90;"},
+  {"name":"changed-compile-definition", "category":"configuration", "file":"CMakeLists.txt", "old":"add_library(telemetry", "new":"add_compile_definitions(TESTSCOPE_MUTATED_CONFIG)\nadd_library(telemetry"},
+  {"name":"configuration-failure", "category":"build-failure", "file":"CMakeLists.txt", "old":"project(testscope_telemetry LANGUAGES CXX)", "new":"project(testscope_telemetry LANGUAGES CXX)\nmessage(FATAL_ERROR \"Injected benchmark configuration failure\")"}
+]

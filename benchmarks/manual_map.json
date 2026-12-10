@@ -1,0 +1,8 @@
+{
+  "src/limits.cpp": ["Limits"],
+  "src/statistics.cpp": ["Statistics"],
+  "src/trace.cpp": ["Trace", "Replay"],
+  "src/text.cpp": ["Text"],
+  "include/telemetry.hpp": ["Limits", "Statistics", "Trace", "Text", "Replay"],
+  "CMakeLists.txt": ["Limits", "Statistics", "Trace", "Text", "Replay"]
+}
