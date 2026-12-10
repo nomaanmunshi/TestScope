@@ -7,6 +7,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from testscope.report import write_report
 
 
 def navigate(page, view):
@@ -47,9 +48,11 @@ def main():
         assert "Process output" in page.locator("#modal-body").inner_text()
         page.get_by_label("Close dialog").click()
         checked.extend(["status-filter","search","keyboard-run-inspection"])
-        page.get_by_label("Toggle dark theme").click()
         assert "dark" in page.locator("body").get_attribute("class")
-        page.get_by_label("Toggle dark theme").click()
+        page.get_by_label("Toggle color theme").click()
+        assert "dark" not in page.locator("body").get_attribute("class")
+        page.get_by_label("Toggle color theme").click()
+        assert "dark" in page.locator("body").get_attribute("class")
         with page.expect_download() as downloaded:
             page.get_by_role("button",name="Export snapshot").click()
         export = Path(temporary)/"export.json"
@@ -66,15 +69,26 @@ def main():
         assert page.locator("tbody tr[data-run]").count()>0
         checked.extend(["theme-toggle","export-json","import-roundtrip","invalid-import-preserves-data"])
         navigate(page,"overview")
+        assert page.locator(".showcase-card").count()==2
+        page.locator(".showcase-card[data-run]").click()
+        assert page.locator("#modal").is_visible()
+        page.get_by_label("Close dialog").click()
+        checked.append("evidence-card-inspection")
         for width in (390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Horizontal overflow at {width}px"
+            assert page.evaluate("document.fonts.check('16px Geist') && document.fonts.check('16px \"Space Grotesk\"')")
             checked.append(f"layout:{width}")
+        offline_path=Path(temporary)/"report.html"
+        write_report(snapshot,out=offline_path)
         offline=browser.new_page()
-        offline.goto((root/"benchmarks/results/report.html").as_uri())
+        offline.goto(offline_path.as_uri())
         offline.locator(".metric").first.wait_for()
         assert "Results are not available" not in offline.locator("#view-content").inner_text()
         checked.append("offline-html")
+        navigate(page,"impact")
+        assert "Recorded selection:" in page.locator(".overhead-callout").inner_text()
+        checked.append("recorded-overhead-disclosure")
         assert not errors, errors
         print(json.dumps({"checks":checked,"count":len(checked),"javascript_errors":errors},indent=2))
         browser.close()
