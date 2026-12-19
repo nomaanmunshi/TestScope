@@ -43,3 +43,29 @@ jobs:
           path: |
             tmp/benchmark/
             tmp/dashboard/
+
+  fmt-control:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Linux toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm cmake ninja-build
+      - name: Compare selectors on pinned fmt
+        run: |
+          PYTHONPATH=. python3 benchmarks/fmt_eval.py tmp/fmt-control
+          python3 benchmarks/summarize_fmt.py tmp/fmt-control/fmt.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain raw measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fmt-panel
+          path: |
+            tmp/fmt-control/fmt.json
+            tmp/fmt-control/records.sqlite*
