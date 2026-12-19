@@ -70,3 +70,15 @@ class SelectionTests(unittest.TestCase):
         with patch.dict(os.environ, GTEST_FILTER="First.*"):
             with self.assertRaisesRegex(ValueError, "filters"):
                 runner.discover(self.root / "tests", self.root)
+
+    def test_execution_rejects_inventory_drift_even_with_same_suite_names(self):
+        plan = self.plan([("M", "a.cpp")])
+        self.suites["First"].append("new_case")
+        with patch.multiple(common, root_path=lambda path: path, require_clean=lambda repo: None,
+                            revision=lambda repo, ref: "head", build_identity=lambda path: ({}, "debug"),
+                            executable_paths=lambda *args: [self.root / "tests"], repo_id=lambda repo: "repo"), \
+                patch.object(runner, "discover", return_value=self.suites):
+            with self.assertRaisesRegex(ValueError, "inventory changed"):
+                runner.collect(self.connection, self.root, "build", ["tests"],
+                               selection=plan, rebuild=False)
+        self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM runs").fetchone()[0], 0)

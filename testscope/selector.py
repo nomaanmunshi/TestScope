@@ -13,13 +13,16 @@ def changed_files(repo, base, head):
     return list(zip(fields[::2], fields[1::2]))
 
 
-def select(connection, repo, build_dir, binaries, base, head):
+def select(connection, repo, build_dir, binaries, base, head, *, rebuild=True):
     repo = common.root_path(repo)
     common.require_clean(repo)
-    base, head = common.revision(repo, base), common.revision(repo, head)
-    if common.revision(repo, "HEAD") != head:
+    base = common.revision(repo, base)
+    checkout = common.revision(repo, "HEAD")
+    head = checkout if head == "HEAD" else common.revision(repo, head)
+    if checkout != head:
         raise ValueError("Check out the requested head revision before selection.")
-    common.command(["cmake", "--build", (repo / build_dir).resolve()], repo, timeout=600)
+    if rebuild:
+        common.command(["cmake", "--build", (repo / build_dir).resolve()], repo, timeout=600)
     _, build_key = common.build_identity((repo / build_dir).resolve())
     paths = common.executable_paths(repo, binaries)
     inventory = {binary.relative_to(repo).as_posix(): runner.discover(binary, repo) for binary in paths}
@@ -27,7 +30,7 @@ def select(connection, repo, build_dir, binaries, base, head):
                   for binary, suites in inventory.items() for suite in suites]
     plan = {"base": base, "head": head, "repo_id": common.repo_id(repo), "full": False,
             "reasons": [], "changed_files": [], "selected": [], "total_suites": len(all_suites),
-            "granularity": "file"}
+            "granularity": "file", "build_key": build_key, "inventory_key": common.digest(inventory)}
 
     def full(reason):
         plan.update(full=True, reasons=[reason], selected=all_suites)
@@ -46,7 +49,7 @@ def select(connection, repo, build_dir, binaries, base, head):
     if not sources:
         plan["reasons"] = ["Only documentation changed; no test execution requested."]
         return add_filters(plan)
-    snapshots = db.rows(connection, """
+    snapshots = connection.execute("""
         SELECT * FROM coverage_snapshots WHERE repo_id=? AND commit_sha=? AND build_key=?
         AND complete=1 ORDER BY created_at DESC
     """, (plan["repo_id"], base, build_key))

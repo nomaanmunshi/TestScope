@@ -138,8 +138,13 @@ def collect(connection, repo, build_dir, binaries, workers=1, timeout=60, runner
     commit = common.revision(repo, "HEAD")
     if selection and selection["head"] != commit:
         raise ValueError("Selection head does not match the checked-out revision.")
-    tasks = [(binary, suite, cases) for binary in paths
-             for suite, cases in discover(binary, repo).items()]
+    inventory = {binary.relative_to(repo).as_posix(): discover(binary, repo) for binary in paths}
+    if selection and "inventory_key" in selection:
+        if (selection["inventory_key"] != common.digest(inventory)
+                or selection["build_key"] != build_key or selection["repo_id"] != repository):
+            raise ValueError("Build or inventory changed after selection. Select again.")
+    tasks = [(repo / binary, suite, cases) for binary, suites in inventory.items()
+             for suite, cases in suites.items()]
     if selection and not selection["full"]:
         selected = {(item["binary"], item["suite"]) for item in selection["selected"]}
         tasks = [task for task in tasks if (task[0].relative_to(repo).as_posix(), task[1]) in selected]
