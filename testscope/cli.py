@@ -66,7 +66,7 @@ def run(args):
             if args.execute and result["selected"]:
                 result["execution"] = runner.collect(connection, args.repo, args.build_dir, args.binary,
                                                       args.workers, args.timeout, args.runner_id,
-                                                      selection=result)
+                                                      selection=result, rebuild=False)
         else:
             if not args.out and not args.site:
                 raise ValueError("Provide --out report.html, --site docs, or both.")

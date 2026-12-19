@@ -75,7 +75,7 @@ def run_benchmark(args, work):
             continue
         result.update(build_status="PASS", build_ms=(time.perf_counter()-started)*1000)
         started = time.perf_counter()
-        plan = selector.select(connection, repo, Path("build-cov"), binaries, base, head)
+        plan = selector.select(connection, repo, Path("build-cov"), binaries, base, head, rebuild=False)
         result["selection_ms"] = (time.perf_counter()-started)*1000
         result["plan"] = plan
         suites = manual_map.get(mutation["file"], [])
@@ -121,7 +121,8 @@ def run_benchmark(args, work):
     for result in results:
         if result["build_status"] == "ERROR" and result["category"] != "build-failure":
             raise ValueError(f"Unexpected build failure: {result['name']}")
-        if result.get("full", {}).get("status") in ("ERROR", "TIMEOUT"):
+        if any(result.get(strategy, {}).get("status") in ("ERROR", "TIMEOUT")
+               for strategy in ("full", "manual", "automated")):
             raise ValueError(f"Invalid test execution: {result['name']}; inspect retained process logs.")
         if result.get("full", {}).get("status") == "FAIL" and result["automated"]["status"] != "FAIL":
             raise ValueError(f"TestScope missed a mutation detected by the full suite: {result['name']}")

@@ -74,17 +74,22 @@ def build_identity(build_dir):
     if not cache.is_file():
         raise ValueError(f"Missing CMake cache: {cache}")
     values = {}
+    options = {}
     for line in cache.read_text().splitlines():
         if not line or line.startswith(("//", "#")) or "=" not in line or ":" not in line:
             continue
         key, value = line.split("=", 1)
-        key = key.split(":", 1)[0]
+        key, kind = key.split(":", 1)
+        if kind in {"BOOL", "STRING", "UNINITIALIZED"} and not key.startswith("CMAKE_"):
+            options[key] = value
         if key.startswith(("CMAKE_CXX_", "CMAKE_BUILD_TYPE", "CMAKE_GENERATOR")):
             values[key] = value
     compiler = values.get("CMAKE_CXX_COMPILER")
     if not compiler:
         raise ValueError("CMake cache does not identify a C++ compiler.")
     values["compiler_version"] = command([compiler, "--version"], build_dir).splitlines()[0]
+    # Retain only a digest of project-specific options. Never export their raw values.
+    values["project_options_hash"] = digest(options)
     return values, digest(values)
 
 

@@ -1,0 +1,1220 @@
+{
+  "upstream": "123913715afeb8a437e6388b4473fcc4753e1c9a",
+  "original": "b39f82d49b6f6594e6047987c6ed05c76cad89f5",
+  "cases": 136,
+  "inventory": {
+    "build/bin/args-test": {
+      "args_test": [
+        "basic",
+        "strings_and_refs",
+        "custom_format",
+        "to_string_and_formatter",
+        "named_int",
+        "named_strings",
+        "named_arg_by_ref",
+        "named_custom_format",
+        "clear",
+        "reserve",
+        "throw_on_copy",
+        "move_constructor",
+        "size"
+      ]
+    },
+    "build/bin/base-test": {
+      "string_view_test": [
+        "value_type",
+        "ctor",
+        "length",
+        "compare"
+      ],
+      "base_test": [
+        "is_locking",
+        "is_output_iterator",
+        "is_back_insert_iterator",
+        "get_buffer",
+        "constexpr_parse_arg_id",
+        "constexpr_parse_format_specs",
+        "constexpr_parse_format_string",
+        "is_formattable",
+        "format_to",
+        "format_to_array",
+        "adl_check",
+        "no_implicit_conversion_to_string_view",
+        "format_explicitly_convertible_to_string_view",
+        "no_implicit_conversion_to_std_string_view",
+        "format_explicitly_convertible_to_std_string_view",
+        "has_formatter",
+        "format_nonconst",
+        "throw_in_buffer_dtor",
+        "trappy_conversion",
+        "format_to_custom_container",
+        "no_repeated_format_string_conversions",
+        "format_context_accessors"
+      ],
+      "buffer_test": [
+        "noncopyable",
+        "nonmoveable",
+        "indestructible",
+        "ctor",
+        "access",
+        "try_resize",
+        "try_resize_partial",
+        "clear",
+        "append",
+        "append_partial",
+        "append_allocates_enough_storage"
+      ],
+      "arg_test": [
+        "format_args",
+        "char_arg",
+        "string_arg",
+        "pointer_arg",
+        "volatile_pointer_arg",
+        "custom_arg",
+        "visit_invalid_arg"
+      ],
+      "numeric_arg_test/0": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/1": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/2": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/3": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/4": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/5": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/6": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/7": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/8": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/9": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/10": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/11": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/12": [
+        "make_and_visit"
+      ],
+      "numeric_arg_test/13": [
+        "make_and_visit"
+      ]
+    },
+    "build/bin/color-test": {
+      "color_test": [
+        "format",
+        "format_to",
+        "print"
+      ]
+    },
+    "build/bin/os-test": {
+      "buffered_file_test": [
+        "default_ctor",
+        "move_ctor",
+        "move_assignment",
+        "move_assignment_closes_file",
+        "move_from_temporary_in_ctor",
+        "move_from_temporary_in_assignment",
+        "move_from_temporary_in_assignment_closes_file",
+        "close_file_in_dtor",
+        "close_error_in_dtor",
+        "close",
+        "close_error",
+        "descriptor"
+      ],
+      "ostream_test": [
+        "move",
+        "move_while_holding_data",
+        "print",
+        "buffer_boundary",
+        "buffer_size",
+        "truncate",
+        "flush"
+      ],
+      "file_test": [
+        "default_ctor",
+        "open_buffered_file_in_ctor",
+        "open_buffered_file_error",
+        "move_ctor",
+        "move_assignment",
+        "move_assignment_closes_file",
+        "move_from_temporary_in_ctor",
+        "move_from_temporary_in_assignment",
+        "move_from_temporary_in_assignment_closes_file",
+        "close_file_in_dtor",
+        "close_error_in_dtor",
+        "close",
+        "close_error",
+        "read",
+        "read_error",
+        "write",
+        "write_error",
+        "dup",
+        "dup_error",
+        "dup2",
+        "dup2_error",
+        "dup2_noexcept",
+        "dup2_noexcept_error",
+        "pipe",
+        "fdopen"
+      ]
+    },
+    "build/bin/posix-mock-test": {
+      "os_test": [
+        "getpagesize"
+      ],
+      "file_test": [
+        "open_retry",
+        "close_no_retry_in_dtor",
+        "close_no_retry",
+        "size",
+        "max_size",
+        "read_retry",
+        "write_retry",
+        "dup_no_retry",
+        "dup2_retry",
+        "dup2_no_except_retry",
+        "pipe_no_retry",
+        "fdopen_no_retry"
+      ],
+      "buffered_file_test": [
+        "open_retry",
+        "close_no_retry_in_dtor",
+        "close_no_retry",
+        "fileno_no_retry"
+      ],
+      "scoped_mock": [
+        "scope"
+      ]
+    }
+  },
+  "environment": {
+    "runner": "local-linux",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "cpu_quota": null,
+    "python": "3.12.16"
+  },
+  "index_ms": {
+    "original": 7784.090085000003,
+    "updated": 10411.631454999992
+  },
+  "runs": [
+    {
+      "strategy": "full",
+      "selection_ms": 0.002451999989716569,
+      "end_to_end_ms": 1058.268417000022,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "cc8cc22e92044f8c99f276350bb232be",
+      "status": "FAIL",
+      "wall_ms": 871.6393450000055,
+      "suites": 27,
+      "tests": 136,
+      "change": "read-error-message",
+      "repetition": 0,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 9.73868900001662,
+      "end_to_end_ms": 245.58918799999674,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "f8c38c47dd3a4e00ab7ddd1ca522961d",
+      "status": "FAIL",
+      "wall_ms": 76.8930510000132,
+      "suites": 7,
+      "tests": 62,
+      "change": "read-error-message",
+      "repetition": 0,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 271.5152689999627,
+      "end_to_end_ms": 475.14081499997474,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "ed1bd34f53b64a06a3b03fa254b8cfac",
+      "status": "FAIL",
+      "wall_ms": 97.05770400000802,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 0,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 112.0928709999589,
+      "end_to_end_ms": 393.4573409999871,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "d429347434e84ed7aad4e16bfe73e0d5",
+      "status": "FAIL",
+      "wall_ms": 193.80490399998962,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 0,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 24.55616600002486,
+      "end_to_end_ms": 485.7775429999833,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "ae0c7b5f0d114a618cad79249404d1d7",
+      "status": "FAIL",
+      "wall_ms": 159.20092900000782,
+      "suites": 7,
+      "tests": 62,
+      "change": "read-error-message",
+      "repetition": 1,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 940.2606460000129,
+      "end_to_end_ms": 1329.7600080000507,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "63fa246ba8184ea8bf4d3f5b1a1f8e2f",
+      "status": "FAIL",
+      "wall_ms": 215.84496700000955,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 1,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 77.24046099997395,
+      "end_to_end_ms": 473.96969999999783,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "98ba3b3376d742668ea7e9bd339d7050",
+      "status": "FAIL",
+      "wall_ms": 173.71460700002217,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 1,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0016150000305970025,
+      "end_to_end_ms": 577.1148140000264,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "e41b9759335644b783f2f4f775e9b880",
+      "status": "FAIL",
+      "wall_ms": 439.84480699998585,
+      "suites": 27,
+      "tests": 136,
+      "change": "read-error-message",
+      "repetition": 1,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 358.8439200000266,
+      "end_to_end_ms": 622.5166410000043,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "d3cff8a9ecf5481b9e7fa44094a84029",
+      "status": "FAIL",
+      "wall_ms": 176.56187599999384,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 2,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 145.6886999999938,
+      "end_to_end_ms": 554.0676159999975,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "e5be040484544e028c12b6d682380fc4",
+      "status": "FAIL",
+      "wall_ms": 94.21209200002068,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 2,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0014860000305816357,
+      "end_to_end_ms": 593.2390930000224,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "8b6cca9f6ca7414f9f8867787ec17b5a",
+      "status": "FAIL",
+      "wall_ms": 435.438266999995,
+      "suites": 27,
+      "tests": 136,
+      "change": "read-error-message",
+      "repetition": 2,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 38.95987999999306,
+      "end_to_end_ms": 259.51291799998444,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "78cab1b9b86443be9a94f0a5c3e09849",
+      "status": "FAIL",
+      "wall_ms": 90.83574400000316,
+      "suites": 7,
+      "tests": 62,
+      "change": "read-error-message",
+      "repetition": 2,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 114.31386299994983,
+      "end_to_end_ms": 407.921766999948,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "5e5c13d036ca4c6498dafd1b0d0de666",
+      "status": "FAIL",
+      "wall_ms": 96.26054799997519,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 3,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0010780000252452737,
+      "end_to_end_ms": 1351.144120000015,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "64756df5b983482aa5f371c887d5e4dc",
+      "status": "FAIL",
+      "wall_ms": 1078.833230999976,
+      "suites": 27,
+      "tests": 136,
+      "change": "read-error-message",
+      "repetition": 3,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 4.476388000000497,
+      "end_to_end_ms": 380.6473300000448,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "839787f51eae4d7bb1d3e142d7f3dcfa",
+      "status": "FAIL",
+      "wall_ms": 168.43115000000353,
+      "suites": 7,
+      "tests": 62,
+      "change": "read-error-message",
+      "repetition": 3,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 859.196613999984,
+      "end_to_end_ms": 1084.9542969999675,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/os-test",
+          "file_test",
+          "read_error"
+        ]
+      ],
+      "run_id": "bd170cabcb734c89b0befeecff355c2f",
+      "status": "FAIL",
+      "wall_ms": 114.84643699998287,
+      "suites": 7,
+      "tests": 64,
+      "change": "read-error-message",
+      "repetition": 3,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 13.993811000034384,
+      "end_to_end_ms": 1376.0048010000219,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "90a0c3a03e8c4fcda4a1d461ac64365f",
+      "status": "FAIL",
+      "wall_ms": 635.7108489999632,
+      "suites": 7,
+      "tests": 62,
+      "change": "zero-file-size",
+      "repetition": 0,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 496.17815900001006,
+      "end_to_end_ms": 967.9393220000065,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "3d16e05df4cd4e43824a8f8b1970ef34",
+      "status": "FAIL",
+      "wall_ms": 162.87439199999199,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 0,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 175.20163299997193,
+      "end_to_end_ms": 623.058900999979,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "2289c479903845c0b45337d010822a40",
+      "status": "FAIL",
+      "wall_ms": 172.05977800000483,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 0,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0019880000081684557,
+      "end_to_end_ms": 3817.4646450000296,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "3ba67fe9fcfd4d64b84b32e0fe4bbbcb",
+      "status": "FAIL",
+      "wall_ms": 3421.341735999988,
+      "suites": 27,
+      "tests": 136,
+      "change": "zero-file-size",
+      "repetition": 0,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 791.7642879999676,
+      "end_to_end_ms": 1463.5465469999644,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "336afe207be54a4f92c7ebb25d5c8fc1",
+      "status": "FAIL",
+      "wall_ms": 274.6377689999804,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 1,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 448.1415879999986,
+      "end_to_end_ms": 1652.8312830000118,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "84d1f746bdc747488ac10c8455796bc8",
+      "status": "FAIL",
+      "wall_ms": 718.9553479999518,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 1,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.001147000034507073,
+      "end_to_end_ms": 3574.673211000004,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "b37aa6d9bfc44dab9b702cc15dee1e67",
+      "status": "FAIL",
+      "wall_ms": 2890.480728,
+      "suites": 27,
+      "tests": 136,
+      "change": "zero-file-size",
+      "repetition": 1,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 18.466054999976222,
+      "end_to_end_ms": 1365.2638909999837,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "b4250834b8db45819ade46d0c5cb73b8",
+      "status": "FAIL",
+      "wall_ms": 784.7541480000473,
+      "suites": 7,
+      "tests": 62,
+      "change": "zero-file-size",
+      "repetition": 1,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 531.2479309999958,
+      "end_to_end_ms": 1776.8925219999687,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "f3777df6c5d743b7acb728a4ee99ad78",
+      "status": "FAIL",
+      "wall_ms": 548.870490000013,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 2,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0016789999790489674,
+      "end_to_end_ms": 2755.4880409999782,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "9a2b6d91670744b4afa219f41f98483f",
+      "status": "FAIL",
+      "wall_ms": 2304.426248000027,
+      "suites": 27,
+      "tests": 136,
+      "change": "zero-file-size",
+      "repetition": 2,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 12.10599699999193,
+      "end_to_end_ms": 1151.302759000032,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "0e6973bfc8b74adab16884c20a35348c",
+      "status": "FAIL",
+      "wall_ms": 566.8696959999693,
+      "suites": 7,
+      "tests": 62,
+      "change": "zero-file-size",
+      "repetition": 2,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 1466.4608500000327,
+      "end_to_end_ms": 2093.5116840000205,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "27143ce0936045a687502cb32076d7e0",
+      "status": "FAIL",
+      "wall_ms": 258.9329730000145,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 2,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0005599999894911889,
+      "end_to_end_ms": 1455.7227089999856,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "f81da66546774e2f842d120b858a6f7e",
+      "status": "FAIL",
+      "wall_ms": 956.1245450000229,
+      "suites": 27,
+      "tests": 136,
+      "change": "zero-file-size",
+      "repetition": 3,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 10.668280000004415,
+      "end_to_end_ms": 790.7319720000032,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "35220c821eca4a44a5cba1e848bcf445",
+      "status": "FAIL",
+      "wall_ms": 414.2594510000208,
+      "suites": 7,
+      "tests": 62,
+      "change": "zero-file-size",
+      "repetition": 3,
+      "selected_pct": 45.588235294117645
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 1910.335229999987,
+      "end_to_end_ms": 2945.838015999982,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "bceb33ae1c744ee99bffaf6b60fa2a15",
+      "status": "FAIL",
+      "wall_ms": 662.3691420000455,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 3,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 250.56881899996597,
+      "end_to_end_ms": 850.4787989999727,
+      "fallback": false,
+      "failures": [
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "max_size"
+        ],
+        [
+          "build/bin/posix-mock-test",
+          "file_test",
+          "size"
+        ]
+      ],
+      "run_id": "a624c5bd535c42349e64d10afd99f6d4",
+      "status": "FAIL",
+      "wall_ms": 278.78173099998094,
+      "suites": 7,
+      "tests": 64,
+      "change": "zero-file-size",
+      "repetition": 3,
+      "selected_pct": 47.05882352941177
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 1359.7940619999918,
+      "end_to_end_ms": 2996.1791669999798,
+      "fallback": true,
+      "failures": [],
+      "run_id": "1b020bdb81f14c77a8a7e190dddfced5",
+      "status": "PASS",
+      "wall_ms": 1238.1377329999737,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 0,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 98.63781400002836,
+      "end_to_end_ms": 1623.0612670000255,
+      "fallback": true,
+      "failures": [],
+      "run_id": "f4f30088f40649c0a275ac5ff7f9bd11",
+      "status": "PASS",
+      "wall_ms": 1180.5935579999982,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 0,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0016749999645071512,
+      "end_to_end_ms": 1743.4372820000021,
+      "fallback": false,
+      "failures": [],
+      "run_id": "e7e4bfe425d949b098b9be8b9bf27254",
+      "status": "PASS",
+      "wall_ms": 1421.5680760000282,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 0,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 10.414747000027091,
+      "end_to_end_ms": 758.7528550000116,
+      "fallback": true,
+      "failures": [],
+      "run_id": "f51bd6d4c8b44f09b09df676b71c0d08",
+      "status": "PASS",
+      "wall_ms": 500.8850880000182,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 0,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 358.58027700004413,
+      "end_to_end_ms": 1415.5477120000342,
+      "fallback": true,
+      "failures": [],
+      "run_id": "372010a37dc14899b886e8a47d89b517",
+      "status": "PASS",
+      "wall_ms": 734.1619199999627,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 1,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0005659999828822038,
+      "end_to_end_ms": 746.2055060000239,
+      "fallback": false,
+      "failures": [],
+      "run_id": "2dbf2f8708e94fcb9fb58c260c38728c",
+      "status": "PASS",
+      "wall_ms": 569.5920839999644,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 1,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 3.6366410000141514,
+      "end_to_end_ms": 1413.6758780000491,
+      "fallback": true,
+      "failures": [],
+      "run_id": "866e164d9c214d68b30570c662a61807",
+      "status": "PASS",
+      "wall_ms": 1168.964012999993,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 1,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 708.8741540000001,
+      "end_to_end_ms": 2148.7618330000373,
+      "fallback": true,
+      "failures": [],
+      "run_id": "43c69a9251554a62990a5f52ae73d8dd",
+      "status": "PASS",
+      "wall_ms": 1119.2419569999856,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 1,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.000553999996100174,
+      "end_to_end_ms": 2206.828048000034,
+      "fallback": false,
+      "failures": [],
+      "run_id": "4ccf31497e8548b49621e488444bdea9",
+      "status": "PASS",
+      "wall_ms": 1923.8928229999601,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 2,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 5.972083000017392,
+      "end_to_end_ms": 1834.81869000002,
+      "fallback": true,
+      "failures": [],
+      "run_id": "4356586c0cd847f9be39e4ad68cd7831",
+      "status": "PASS",
+      "wall_ms": 1091.9830309999838,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 2,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 601.7580449999969,
+      "end_to_end_ms": 2849.570648999986,
+      "fallback": true,
+      "failures": [],
+      "run_id": "5afdf50b07a24377b461f23ac9157808",
+      "status": "PASS",
+      "wall_ms": 1781.3515610000081,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 2,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 395.1631190000171,
+      "end_to_end_ms": 1492.3893220000082,
+      "fallback": true,
+      "failures": [],
+      "run_id": "b00ca17d18db40888a0e26e11595c4ea",
+      "status": "PASS",
+      "wall_ms": 948.6129230000415,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 2,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "manual",
+      "selection_ms": 3.400117000012415,
+      "end_to_end_ms": 1327.5026879999814,
+      "fallback": true,
+      "failures": [],
+      "run_id": "a05caf7f85fd48e18032281644a48692",
+      "status": "PASS",
+      "wall_ms": 1096.2819190000346,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 3,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "original",
+      "selection_ms": 357.5064569999995,
+      "end_to_end_ms": 1045.803869999986,
+      "fallback": true,
+      "failures": [],
+      "run_id": "8752aecbcca540b7a206552c72463407",
+      "status": "PASS",
+      "wall_ms": 550.6297719999793,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 3,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "updated",
+      "selection_ms": 345.5106600000022,
+      "end_to_end_ms": 1467.9395060000502,
+      "fallback": true,
+      "failures": [],
+      "run_id": "dc1a40f9850d4208b9178a1de9920fb8",
+      "status": "PASS",
+      "wall_ms": 909.6102940000037,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 3,
+      "selected_pct": 100.0
+    },
+    {
+      "strategy": "full",
+      "selection_ms": 0.0012329999776738987,
+      "end_to_end_ms": 1936.5233059999696,
+      "fallback": false,
+      "failures": [],
+      "run_id": "5118dfff8c8d4dc99e898cbef87a3b42",
+      "status": "PASS",
+      "wall_ms": 1652.0413729999746,
+      "suites": 27,
+      "tests": 136,
+      "change": "header-comment",
+      "repetition": 3,
+      "selected_pct": 100.0
+    }
+  ],
+  "compiler": "Debian clang version 19.1.7 (3+b1)",
+  "build_ms": {
+    "read-error-message": 17030.387856000034,
+    "zero-file-size": 30707.591990000026,
+    "header-comment": 138695.46456799997
+  }
+}
