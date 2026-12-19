@@ -30,7 +30,11 @@ def parse_listing(output):
 
 
 def discover(binary, repo):
-    suites = parse_listing(common.command([binary, "--gtest_list_tests"], repo))
+    # Listing an instrumented executable otherwise leaves default.profraw in the checkout.
+    if any(key in os.environ for key in ("GTEST_FILTER", "GTEST_TOTAL_SHARDS", "GTEST_SHARD_INDEX")):
+        raise ValueError("Unset GoogleTest filters and sharding for complete discovery.")
+    suites = parse_listing(common.command([binary, "--gtest_list_tests"], repo,
+                                          env={**os.environ, "LLVM_PROFILE_FILE": os.devnull}))
     if not suites:
         raise ValueError(f"No enabled GoogleTest tests discovered in {binary}")
     return suites

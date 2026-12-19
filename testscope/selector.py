@@ -50,10 +50,9 @@ def select(connection, repo, build_dir, binaries, base, head):
         SELECT * FROM coverage_snapshots WHERE repo_id=? AND commit_sha=? AND build_key=?
         AND complete=1 ORDER BY created_at DESC
     """, (plan["repo_id"], base, build_key))
-    expected = {binary: sorted(suites) for binary, suites in inventory.items()}
     snapshot = next((item for item in snapshots if {
-        binary: sorted(data["suites"]) for binary, data in json.loads(item["binaries"]).items()
-    } == expected), None)
+        binary: data["suites"] for binary, data in json.loads(item["binaries"]).items()
+    } == inventory), None)
     if not snapshot:
         return full("No complete coverage snapshot for the exact base, build, and suite inventory.")
     plan["snapshot_id"] = snapshot["snapshot_id"]
@@ -66,6 +65,8 @@ def select(connection, repo, build_dir, binaries, base, head):
             return full(f"Changed file has no base coverage: {filename}")
         for match in matches:
             key = (match["binary"], match["suite"])
+            if key[1] not in inventory.get(key[0], {}):
+                return full("Coverage row references an unknown binary or suite.")
             item = selected.setdefault(key, {**match, "reasons": []})
             item["reasons"].append(f"Executed {filename} at the base revision")
     plan["selected"] = [selected[key] for key in sorted(selected)]

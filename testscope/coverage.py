@@ -58,8 +58,14 @@ def index_coverage(connection, repo, build_dir, binaries, llvm_cov="llvm-cov",
             with tempfile.TemporaryDirectory(prefix="testscope-cov-") as temporary:
                 directory = Path(temporary)
                 env = {**os.environ, "LLVM_PROFILE_FILE": str(directory / "profile-%p.profraw")}
-                common.command([binary, f"--gtest_filter={suite}.*", "--gtest_color=no"],
-                               repo, timeout=timeout, env=env)
+                report = directory / "tests.json"
+                common.command([binary, f"--gtest_filter={suite}.*", "--gtest_color=no",
+                                f"--gtest_output=json:{report}"], repo, timeout=timeout, env=env)
+                tests = runner.parse_report(report.read_text())
+                expected = {(suite, case) for case in inventory[relative]["suites"][suite]}
+                if ({(test["suite"], test["name"]) for test in tests} != expected
+                        or any(test["status"] != "PASS" for test in tests)):
+                    raise ValueError(f"Incomplete passing coverage run for {relative}:{suite}")
                 profiles = sorted(directory.glob("*.profraw"))
                 if not profiles:
                     raise ValueError(f"No coverage profile was produced for {relative}:{suite}")
@@ -67,8 +73,11 @@ def index_coverage(connection, repo, build_dir, binaries, llvm_cov="llvm-cov",
                 common.command([llvm_profdata, "merge", "-sparse", *profiles, "-o", merged], repo)
                 exported = common.command([llvm_cov, "export", binary,
                                            f"-instr-profile={merged}", "-format=lcov"], repo)
+                lines = parse_lcov(exported, repo)
+                if not lines:
+                    raise ValueError(f"No repository lines covered for {relative}:{suite}")
                 coverage_rows.update((snapshot_id, source, line, relative, suite)
-                                     for source, line in parse_lcov(exported, repo))
+                                     for source, line in lines)
     common.require_clean(repo)
     if common.revision(repo, "HEAD") != commit:
         raise ValueError("Repository changed during coverage collection.")
