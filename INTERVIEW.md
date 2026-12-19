@@ -1,0 +1,28 @@
+# TestScope interview practice
+
+Start by drawing the path from an instrumented executable to the selected suite. Open [the selector](testscope/selector.py), [the runner](testscope/runner.py) and [the experiment](benchmarks/fmt_eval.py) while explaining the result. Rehearse the failure cases before using a benchmark on a CV.
+
+1. **What is the unit of selection?** A binary path plus a GoogleTest suite. The same suite name can exist in two binaries. Individual case names validate inventories, while one subprocess runs a suite.
+2. **Where does the data come from?** At the base commit, coverage.py discovers enabled cases, runs each suite with a separate LLVM profile, checks the JSON report and merges raw profiles. It parses executed LCOV lines and saves a snapshot and line links in one SQLite transaction.
+3. **Why store lines but select by file?** File matching tolerates line movement. Mapping changed lines directly across versions needs a defensible translation for insertions and deletions. The file-level choice generally runs extra suites.
+4. **How is a source diff represented?** selector.changed_files reads NUL-delimited Git name and status records. Disabling rename detection represents a move as removal and addition. Each forces a full run. Changed source matches are unioned, never intersected.
+5. **How do shared headers affect selection?** Inline changes and templates can alter many consumers. static_deps.py treats recognized headers as full-suite triggers before consulting coverage.
+6. **What makes a snapshot stale?** A different repository, base commit, build key, incomplete snapshot or different discovered inventory prevents reuse. common.build_identity includes selected CMake cache inputs and the compiler version. An untracked library, changed environment variable or ignored generated file can still escape this fingerprint.
+7. **What if test names change after selection?** runner.collect rediscovers the inventory and checks its digest, build and repository against a selector-generated plan. A mismatch aborts execution. The caller must select again. A new suite at planning time instead causes full fallback when no matching snapshot exists.
+8. **When is a skipped run legitimate?** An empty diff or edits solely to recognized documentation return no tests. There is no passing test run. If documentation is executable input to your build, run all tests directly.
+9. **How is a missing report handled?** A process that wrote no JSON gets ERROR. A timeout is recorded separately at the process level. A passing exit with failed assertions cannot produce a passing run. Coverage also requires every expected enabled case to pass.
+10. **Why can selection be slower?** Git, CMake, checking the compiler, binary discovery and storage all cost time. Skipping two tiny processes may save less than planning. Compare total elapsed time on the same host and workload.
+11. **What did you optimize?** After an explicit rebuild the benchmark avoids issuing another build. CLI select still rebuilds but its immediately following collection reuses that build. The code also streams candidate snapshots until it finds a matching inventory. These changes do not eliminate process launch costs.
+12. **What is the cost of the lookup?** With D changed files, L line links and R matching links, the existing ordered index gives roughly D log L plus scans of R links. Distinct suite extraction may use temporary trees. Sorting K chosen suites adds K log K. The inventory, plan and matches occupy memory. Indexing retains the base line links in a set before insertion.
+13. **How did you compare against an independent project?** fmt 11.1.4 supplied the code and tests. The evaluator injected two source mutations and a neutral header edit, running full-panel, manual, original and revised strategies in rotating order. The control panel covers five binaries. No fmt maintainer reviewed this experiment.
+14. **Why compare exact failures?** A method that finds one assertion but silently misses two others still reports FAIL. The harness compares binary, suite and case identities against the full panel for each edit and repetition.
+15. **When should a team skip selection?** Use full execution if there is no trustworthy baseline, if measured selection costs exceed avoided work, or if coverage indexing cannot be amortized. Continue periodic full runs even if selection looks favorable.
+16. **Could a change introduce a new call path?** Yes. A previously untouched file can become relevant because behavior changes. Historical coverage is observational. Even a matching inventory and build cannot establish soundness.
+17. **Why did the manual map miss a telemetry failure?** The mapping for limits.cpp included the direct Limits tests but omitted Replay, which also reached the changed logic. A manually maintained map may be faster when that knowledge is correct.
+
+## Practice tasks
+
+- **First priority.** Delete an expected test from a synthetic coverage report. Write a test that asserts indexing fails without persisting a partial snapshot. Repeat with a skipped case.
+- **Second priority.** Add a new generated-source naming pattern to static_deps.py. Mix it with a mapped source file and demonstrate that fallback overrides the partial selection.
+- **Third priority.** Instrument the time spent in discovery and Git separately. Compare the same checkout before and after a no-op rebuild. Explain what remains outside the test wall timer.
+- **Stretch.** Add a third independent source mutation to the fmt experiment. Update the summary completeness guard. Predict the affected cases before running all strategies and report any misses.

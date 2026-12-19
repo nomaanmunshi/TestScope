@@ -1,0 +1,30 @@
+   Random listing order was used
+   List reduced from 1245 to 1 due to restriction <'selector.py:16'>
+
+Function                called...
+                            ncalls  tottime  cumtime
+selector.py:16(select)  ->       7    0.000   62.735  common.py:14(command)
+                                 8    0.000    0.107  common.py:25(root_path)
+                                21    0.000    0.469  common.py:29(revision)
+                                 8    0.000    0.205  common.py:33(require_clean)
+                                 7    0.000    0.110  common.py:38(repo_id)
+                                 7    0.013    2.314  common.py:72(build_identity)
+                                 7    0.000    0.006  common.py:91(executable_paths)
+                                 5    0.000    0.001  db.py:15(rows)
+                                 7    0.000    0.000  pathlib.py:450(as_posix)
+                                 7    0.000    0.001  pathlib.py:663(relative_to)
+                                14    0.000    0.001  pathlib.py:719(__truediv__)
+                                14    0.000    0.003  pathlib.py:1228(resolve)
+                                 7    0.000    0.140  runner.py:32(discover)
+                                 7    0.000    0.078  selector.py:6(changed_files)
+                                 4    0.000    0.000  selector.py:32(full)
+                                 2    0.000    0.000  selector.py:54(<genexpr>)
+                                 3    0.000    0.000  selector.py:76(add_filters)
+                                 6    0.000    0.000  static_deps.py:4(safety_reason)
+                                 3    0.000    0.000  static_deps.py:21(documentation)
+                                 7    0.000    0.000  {built-in method builtins.len}
+                                 3    0.000    0.000  {built-in method builtins.next}
+                                 5    0.000    0.000  {built-in method builtins.sorted}
+                                 4    0.000    0.000  {method 'append' of 'list' objects}
+                                10    0.000    0.000  {method 'items' of 'dict' objects}
+                                 4    0.000    0.000  {method 'setdefault' of 'dict' objects}

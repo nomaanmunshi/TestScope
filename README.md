@@ -12,8 +12,8 @@ From a checkout, run these three commands:
 
 ```bash
 python3 -m pip install -e .
-python3 benchmarks/mutate_eval.py --out tmp/benchmark/results --site docs
-testscope serve --dir docs
+python3 benchmarks/mutate_eval.py --out tmp/benchmark/results --site tmp/benchmark/site
+testscope serve --dir tmp/benchmark/site
 ```
 
 Open the address printed by `serve`. The committed `docs` directory already contains measured results. Rerunning the benchmark creates a new measurement; it refuses to overwrite an existing results database.
@@ -31,7 +31,30 @@ testscope analyze --db results.sqlite --out report.html --site docs
 
 Index a clean, passing base commit first. Check out the changed commit before selecting. Selection rebuilds the head and uses coverage from the exact base, build configuration, and suite inventory. Header, configuration, unknown, and unmapped changes run the full suite. An empty selection does not create a passing test run.
 
-## Measured result
+## From a C++ edit to a test run
+
+```mermaid
+flowchart TD
+    A["Clean base and instrumented binaries"] --> B["Run suites and validate case reports"]
+    B --> C["Merge LLVM profiles into SQLite line links"]
+    D["Head build and Git diff"] --> E{"Safe change and matching snapshot?"}
+    C --> E
+    E -->|No| F["Run all supplied suites"]
+    E -->|Yes| G["Union suites covering changed files"]
+    G --> H["Validate inventory and collect results"]
+    F --> H
+    H --> I["SQLite history and HTML report"]
+```
+
+The Python modules in [testscope](testscope) separate discovery, coverage, selection, execution and reporting. [Tests](tests) cover invalid inputs and real builds. A dirty checkout or failed build stops the command. No diff or a documentation-only diff skips execution. Use a full run if Markdown or reStructuredText feeds your build.
+
+The source-file lookup uses the existing SQLite covering primary key. For D edited files and L links the selector makes D indexed searches, scans matching rows and sorts the chosen binary-suite pairs. Snapshot discovery also checks the case inventory. Indexing uses memory proportional to unique executed line-suite links, while discovery and test processes often cost more than SQLite lookup. See the [profile and experiments](benchmarks/results/validation/) and [interview exercises](INTERVIEW.md).
+
+## Independent codebase evaluation
+
+On a [pinned fmt revision](benchmarks/results/validation/README.md), two artificial edits to src/os.cc each selected 64 of 136 tests across an explicit five-binary panel. The selected runs observed all three failing cases found by the panel across the two edits. This is a local experiment on third-party code. It establishes neither universal recall nor upstream adoption.
+
+## Historical telemetry measurement
 
 One run on an AMD EPYC 9V74 host exposing 9 logical CPUs, Linux x86_64 / Debian 13, Python 3.12.16, Clang 21.1.5, LLVM coverage tools 21.1.8, Debug instrumentation, and 2 workers. The fixture has 18 enabled tests in 5 suites.
 
@@ -56,7 +79,7 @@ Compiled integration checks require the toolchain above. Missing tools produce e
 ## Limits
 
 - Selection is file-level. Headers trigger a full run; there is no transitive include parser. Historical coverage cannot guarantee detection of newly introduced dependencies.
-- The experiment covers one small fixture, one machine, and one execution per strategy per mutation. It has not been evaluated on fmt, AxialTrace, or ABB software.
+- The telemetry experiment uses one execution per strategy per mutation. The fmt panel is a subset of upstream tests. Run a periodic full suite and reindex after changes to external libraries, generators or build inputs outside the fingerprint.
 - GitHub Pages displays exported results. It cannot run local C++ tests. Flakiness is suspected from mixed outcomes; quarantine is never automatic. Timing warnings require comparable runs and do not establish causation.
 
 The Dockerfile fixes the Ubuntu image digest and Clang major version. Apt package revisions are not locked. The image has not been built in the development environment.

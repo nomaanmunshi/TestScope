@@ -44,6 +44,11 @@ def summarize(data):
                   f'| {len(expected_failures & observed)} / {len(expected_failures - observed)} |')
         saving = median(a["end_to_end_ms"] - b["end_to_end_ms"]
                         for a, b in zip(full[1:], group("updated")[1:]))
+        if all(r["fallback"] for r in group("updated")):
+            print(f'\nMedian paired warm difference (full minus updated) was {saving:.1f} ms. '
+                  'Both executed the full panel, so variation cannot be credited to pruning. '
+                  'No selection break-even applies.\n')
+            continue
         point = (f'{math.ceil(data["index_ms"]["updated"] / saving)} similar changes to repay the base index'
                  if saving > 0 else 'no break-even under this workload')
         print(f'\nMedian paired warm saving vs full was {saving:.1f} ms. '
