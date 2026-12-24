@@ -29,7 +29,7 @@ testscope select --repo ./repo --build-dir build-cov --binary build-cov/tests --
 testscope analyze --db results.sqlite --out report.html --site docs
 ```
 
-Index a clean, passing base commit first. Check out the changed commit before selecting. Selection rebuilds the head and uses coverage from the exact base, build configuration, and suite inventory. Header, configuration, unknown, and unmapped changes run the full suite. An empty selection does not create a passing test run.
+Index a clean base commit first; every discovered test must pass without skips during coverage indexing. Snapshots created before result verification must be indexed again. Check out the changed commit before selecting. Selection rebuilds the head and uses coverage from the exact base, build configuration, and suite inventory. Header, configuration, unknown, and unmapped changes run the full suite. An empty selection does not create a passing test run.
 
 ## Measured result
 

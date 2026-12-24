@@ -51,9 +51,7 @@ def select(connection, repo, build_dir, binaries, base, head):
         AND complete=1 ORDER BY created_at DESC
     """, (plan["repo_id"], base, build_key))
     expected = {binary: sorted(suites) for binary, suites in inventory.items()}
-    snapshot = next((item for item in snapshots if {
-        binary: sorted(data["suites"]) for binary, data in json.loads(item["binaries"]).items()
-    } == expected), None)
+    snapshot = next((item for item in snapshots if verified_inventory(item["binaries"], expected)), None)
     if not snapshot:
         return full("No complete coverage snapshot for the exact base, build, and suite inventory.")
     plan["snapshot_id"] = snapshot["snapshot_id"]
@@ -79,3 +77,9 @@ def add_filters(plan):
         filters.setdefault(item["binary"], []).append(item["suite"] + ".*")
     plan["filters"] = {binary: ":".join(suites) for binary, suites in filters.items()}
     return plan
+
+
+def verified_inventory(encoded, expected):
+    inventory = json.loads(encoded)
+    return (all(data.get("verified_results") is True for data in inventory.values())
+            and {binary: sorted(data["suites"]) for binary, data in inventory.items()} == expected)

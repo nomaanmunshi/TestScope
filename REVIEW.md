@@ -19,4 +19,4 @@
 | A fixture integer subtraction could overflow. | Trace differences use 64-bit arithmetic and an extreme-value regression check. |
 | Imported HTML-like metadata could reach report markup. | Text is escaped, numeric fields are validated, and embedded JSON escapes less-than characters. Invalid imports preserve the existing snapshot. |
 
-The cleaned implementation is in [testscope](testscope/). [tests](tests/) contains parser, storage, analysis, process-failure, compiled integration, and browser checks. No existing candidate repository was supplied; this is a new implementation from the reviewed specification.
+The cleaned implementation is in [testscope](testscope/). [tests](tests/) contains parser, storage, analysis, process-failure, compiled integration, and browser checks.
