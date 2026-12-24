@@ -50,6 +50,7 @@ def index_coverage(connection, repo, build_dir, binaries, llvm_cov="llvm-cov",
     snapshot_id = uuid.uuid4().hex
     inventory = {binary.relative_to(repo).as_posix(): {
         "sha256": common.file_hash(binary), "suites": runner.discover(binary, repo),
+        "verified_results": True,
     } for binary in paths}
     coverage_rows = set()
     for binary in paths:
@@ -58,8 +59,11 @@ def index_coverage(connection, repo, build_dir, binaries, llvm_cov="llvm-cov",
             with tempfile.TemporaryDirectory(prefix="testscope-cov-") as temporary:
                 directory = Path(temporary)
                 env = {**os.environ, "LLVM_PROFILE_FILE": str(directory / "profile-%p.profraw")}
-                common.command([binary, f"--gtest_filter={suite}.*", "--gtest_color=no"],
+                report_path = directory / "result.json"
+                common.command([binary, f"--gtest_filter={suite}.*", "--gtest_color=no",
+                                f"--gtest_output=json:{report_path}"],
                                repo, timeout=timeout, env=env)
+                verify_coverage_report(report_path, suite, inventory[relative]["suites"][suite])
                 profiles = sorted(directory.glob("*.profraw"))
                 if not profiles:
                     raise ValueError(f"No coverage profile was produced for {relative}:{suite}")
@@ -82,3 +86,15 @@ def index_coverage(connection, repo, build_dir, binaries, llvm_cov="llvm-cov",
         connection.executemany("INSERT INTO coverage_index VALUES (?,?,?,?,?)", sorted(coverage_rows))
     return {"snapshot_id": snapshot_id, "commit_sha": commit,
             "files": len({row[1] for row in coverage_rows}), "line_suite_links": len(coverage_rows)}
+
+
+def verify_coverage_report(path, suite, cases):
+    """Require every discovered test to pass before accepting its coverage."""
+    if not path.is_file():
+        raise ValueError(f"Coverage run did not produce a test report for {suite}.")
+    tests = runner.parse_report(path.read_text())
+    actual = {(test["suite"], test["name"]) for test in tests}
+    if actual != {(suite, case) for case in cases}:
+        raise ValueError(f"Coverage report does not match the discovered tests for {suite}.")
+    if any(test["status"] != "PASS" for test in tests):
+        raise ValueError(f"Coverage run contains skipped or failing tests in {suite}.")

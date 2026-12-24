@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from testscope import analyzer, coverage, db, report, runner, static_deps
+from testscope import analyzer, coverage, db, report, runner, selector, static_deps
 
 
 class ParserTests(unittest.TestCase):
@@ -70,6 +70,33 @@ DISABLED_Group.
             root = Path(temporary).resolve()
             with self.assertRaises(ValueError):
                 coverage.parse_lcov(f"SF:{root}/a.cpp\nDA:0,1\n", root)
+
+
+class CoverageVerificationTests(unittest.TestCase):
+    def test_only_complete_passing_report_is_accepted(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "result.json"
+            def write(result, name="Case"):
+                path.write_text(json.dumps({"testsuites": [{"name": "Suite", "testsuite": [
+                    {"name": name, "status": "RUN", "result": result, "time": "0s"}]}]}))
+            write("COMPLETED")
+            coverage.verify_coverage_report(path, "Suite", ["Case"])
+            write("SKIPPED")
+            with self.assertRaisesRegex(ValueError, "skipped or failing"):
+                coverage.verify_coverage_report(path, "Suite", ["Case"])
+            write("COMPLETED", "Different")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                coverage.verify_coverage_report(path, "Suite", ["Case"])
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "did not produce"):
+                coverage.verify_coverage_report(path, "Suite", ["Case"])
+
+    def test_unverified_snapshots_cannot_be_used_for_selection(self):
+        inventory = {"build/tests": {"suites": {"Suite": ["Case"]}}}
+        expected = {"build/tests": ["Suite"]}
+        self.assertFalse(selector.verified_inventory(json.dumps(inventory), expected))
+        inventory["build/tests"]["verified_results"] = True
+        self.assertTrue(selector.verified_inventory(json.dumps(inventory), expected))
 
 
 @unittest.skipIf(os.name == "nt", "Executable script fixtures require POSIX")

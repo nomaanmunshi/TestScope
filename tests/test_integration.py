@@ -94,6 +94,16 @@ class CompiledIntegrationTests(unittest.TestCase):
         self.assertTrue(self.plan()["full"])
         self.assertEqual(self.plan()["changed_files"][0]["path"],"src/extra source.cpp")
 
+    def test_skipped_test_does_not_create_coverage_snapshot(self):
+        self.edit("tests/telemetry_test.cpp", "TEST(Limits, InclusiveBoundary) {",
+                  "TEST(Limits, InclusiveBoundary) { GTEST_SKIP() << \"not available\";")
+        before = self.connection.execute("SELECT count(*) FROM coverage_snapshots").fetchone()[0]
+        with self.assertRaisesRegex(ValueError, "skipped or failing"):
+            coverage.index_coverage(self.connection, self.repo, Path("build-cov"), self.binaries,
+                                    LLVM_COV, LLVM_PROFDATA)
+        after = self.connection.execute("SELECT count(*) FROM coverage_snapshots").fetchone()[0]
+        self.assertEqual(before, after)
+
     def test_dirty_source_is_rejected(self):
         path=self.repo/"src/text.cpp"
         original=path.read_text()
