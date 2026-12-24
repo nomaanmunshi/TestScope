@@ -210,13 +210,18 @@ function analyticsView() {
   return `<div class="notice">Mixed PASS and FAIL outcomes are evidence to investigate. No tests are automatically quarantined, retried away, or removed from the merge gate.</div><section class="panel table-panel"><div class="table-toolbar"><h2>Suspected flaky tests <small>${flakes.length} groups</small></h2><span class="pill">Same commit, binary, build, and runner</span></div>${table(["TEST","COMMIT","FAILURES / RUNS","FAILURE RATE","ACTION"],flakyBody)}</section><section class="panel table-panel"><div class="table-toolbar"><h2>Timing comparison <small>${timings.length} eligible tests</small></h2><span class="pill">20 baseline + 5 recent</span></div>${table(["TEST","BASELINE MEDIAN","RECENT MEDIAN","CHANGE","P-VALUE","RESULT"],timingBody)}<div class="table-foot">Warnings require at least 20% and 5 ms slowdown. With SciPy installed, p &lt; 0.01 is also required.</div></section><p class="section-note">Only successful tests from full collections enter timing comparisons. Builds, runner identity, worker count, and compiler information must match. These warnings do not correct for multiple comparisons or prove a code change caused a slowdown.</p>`;
 }
 
+function displayEnvironment(env) {
+  if (!env || !data.benchmark || env.runner !== data.benchmark.environment?.runner) return env;
+  return {...env, runner: "Benchmark runner (label hidden)"};
+}
+
 function environmentView() {
   const run = scopedRuns()[0];
   if (!run) return empty("No environment recorded", "Collect a run to capture CPU, compiler, build, and runner information.");
-  const env = run.environment;
+  const env = displayEnvironment(run.environment);
   const block = (title, items) => `<section class="panel detail-block"><h3>${title}</h3>${items.map(([key,value])=>`<div class="kv"><span>${escape(key)}</span><span class="mono">${escape(value ?? "Not recorded")}</span></div>`).join("")}</section>`;
   const compiler = env.build?.compiler_version || "Not recorded";
-  return `<div class="detail-grid">${block("Runner",[["Identity",env.runner],["Operating system",env.os],["CPU",env.cpu],["Architecture",env.architecture],["Logical CPUs",env.logical_cpus],["Cgroup CPU quota",env.cpu_quota],["Python",env.python]])}${block("Build & collection",[["Compiler",compiler],["Build type",env.build?.CMAKE_BUILD_TYPE],["Workers",run.workers],["Build key",short(run.build_key)],["Environment key",short(run.env_key)],["Commit",short(run.commit_sha)],["Collection",run.selection ? "Selected suites":"Full suite"]])}</div><section class="panel code-card"><h3>Recorded environment</h3><p>This is the metadata captured during collection, not an inferred hardware specification.</p><pre tabindex="0">${escape(JSON.stringify(env,null,2))}</pre><button class="button secondary" data-action="environment">${icon("copy",13)}Inspect environment JSON</button></section><div class="notice">Version 0.1 supports CMake builds and explicitly supplied GoogleTest binaries. Coverage is configuration-specific. Headers use full-suite fallback. Historical coverage cannot guarantee every future dependency is represented.</div>`;
+  return `<div class="detail-grid">${block("Runner",[["Identity",env.runner],["Operating system",env.os],["CPU",env.cpu],["Architecture",env.architecture],["Logical CPUs",env.logical_cpus],["Cgroup CPU quota",env.cpu_quota],["Python",env.python]])}${block("Build & collection",[["Compiler",compiler],["Build type",env.build?.CMAKE_BUILD_TYPE],["Workers",run.workers],["Build key",short(run.build_key)],["Environment key",short(run.env_key)],["Commit",short(run.commit_sha)],["Collection",run.selection ? "Selected suites":"Full suite"]])}</div><section class="panel code-card"><h3>Recorded environment</h3><p>Benchmark runner labels are hidden in this display; original metadata remains in the raw evidence.</p><pre tabindex="0">${escape(JSON.stringify(env,null,2))}</pre><button class="button secondary" data-action="environment">${icon("copy",13)}Inspect environment JSON</button></section><div class="notice">Version 0.1 supports CMake builds and explicitly supplied GoogleTest binaries. Coverage is configuration-specific. Headers use full-suite fallback. Historical coverage cannot guarantee every future dependency is represented.</div>`;
 }
 
 function render() {
@@ -246,7 +251,7 @@ function populateScope() {
   const runs=data.runs.filter((run)=>run.repo_id===repository);
   const environments=[...new Map(runs.map((run)=>[run.env_key,run.environment])).entries()];
   environment=environments.some(([key])=>key===environment)?environment:environments[0]?.[0] || "";
-  $("environment").innerHTML='<option value="">All environments</option>'+environments.map(([key,env])=>`<option value="${escape(key)}" ${key===environment?'selected':''}>${escape(env.runner)} · ${escape(env.build?.CMAKE_BUILD_TYPE || "Build")} · ${escape(short(key))}</option>`).join("");
+  $("environment").innerHTML='<option value="">All environments</option>'+environments.map(([key,env])=>`<option value="${escape(key)}" ${key===environment?'selected':''}>${escape(displayEnvironment(env).runner)} · ${escape(env.build?.CMAKE_BUILD_TYPE || "Build")} · ${escape(short(key))}</option>`).join("");
   $("environment").value=environment;
   $("repo-crumb").textContent=repoName(repository);
   $("scope-repo").textContent=repoName(repository);
@@ -373,7 +378,7 @@ async function load() {
     if(action==="guide")guide();
     if(action==="more-runs"){runLimit+=20;render();$("run-search")?.focus({preventScroll:true});}
     if(action==="download-benchmark")download(data.benchmark,"testscope-benchmark.json");
-    if(action==="environment")showModal("Environment metadata",`<pre tabindex="0">${escape(JSON.stringify(scopedRuns()[0]?.environment,null,2))}</pre>`);
+    if(action==="environment")showModal("Environment metadata",`<pre tabindex="0">${escape(JSON.stringify(displayEnvironment(scopedRuns()[0]?.environment),null,2))}</pre>`);
     if(action==="selection")showModal("Selection evidence",`<pre tabindex="0">${escape(JSON.stringify(scopedRuns().find((run)=>run.selection)?.selection,null,2))}</pre>`);
   });
   $("view-content").addEventListener("keydown",(event)=>{if((event.key==="Enter"||event.key===" ")&&event.target.matches("[data-run]")){event.preventDefault();inspectRun(event.target.dataset.run);}});
