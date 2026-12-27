@@ -8,7 +8,7 @@
   "baseline_runs": 25,
   "coverage_index_ms": 492.4232379999012,
   "environment": {
-    "runner": "codex-debian13",
+    "runner": "debian13-hosted",
     "os": "Linux-6.18.64-x86_64-with-glibc2.41",
     "architecture": "x86_64",
     "cpu": "AMD EPYC 9V74 80-Core Processor",
@@ -18,10 +18,10 @@
   },
   "build": {
     "CMAKE_BUILD_TYPE": "Debug",
-    "CMAKE_CXX_COMPILER": "/home/agent/.clang-tool-chain/clang/linux/x86_64/bin/clang++",
-    "CMAKE_CXX_COMPILER_AR": "/home/agent/.clang-tool-chain/clang/linux/x86_64/bin/llvm-ar",
+    "CMAKE_CXX_COMPILER": "${CLANG_BIN}/clang++",
+    "CMAKE_CXX_COMPILER_AR": "${CLANG_BIN}/llvm-ar",
     "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS": "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND",
-    "CMAKE_CXX_COMPILER_RANLIB": "/home/agent/.clang-tool-chain/clang/linux/x86_64/bin/llvm-ranlib",
+    "CMAKE_CXX_COMPILER_RANLIB": "${CLANG_BIN}/llvm-ranlib",
     "CMAKE_CXX_FLAGS": " -fprofile-instr-generate -fcoverage-mapping -O0 -g",
     "CMAKE_CXX_FLAGS_DEBUG": "-g",
     "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
@@ -42,7 +42,7 @@
     "CMAKE_GENERATOR_TOOLSET": "",
     "compiler_version": "clang version 21.1.5 (https://github.com/llvm/llvm-project 8e2cd28cd4ba46613a46467b0c91b1cabead26cd)"
   },
-  "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 benchmarks/mutate_eval.py --compiler /home/agent/.clang-tool-chain/clang/linux/x86_64/bin/clang++ --llvm-cov /workspace/scratch/b2985186c492/tmp/llvm/root/usr/lib/llvm-21/bin/llvm-cov --llvm-profdata /workspace/scratch/b2985186c492/tmp/llvm/root/usr/lib/llvm-21/bin/llvm-profdata --gtest-source /workspace/scratch/b2985186c492/tmp/deps/googletest-1.15.2 --runner-id codex-debian13 --out benchmarks/results --site docs",
+  "command": "python3 benchmarks/mutate_eval.py --compiler ${CLANG_BIN}/clang++ --llvm-cov ${LLVM_BIN}/llvm-cov --llvm-profdata ${LLVM_BIN}/llvm-profdata --gtest-source ${GTEST_SOURCE} --runner-id debian13-hosted --out benchmarks/results --site docs",
   "manual_map": {
     "src/limits.cpp": [
       "Limits"
@@ -1165,7 +1165,7 @@
       "head": "5de7753839ceea9840aff08f2868d25c5bc9ea2f",
       "build_status": "ERROR",
       "build_ms": 100.90212900013285,
-      "build_log": "[0/1] Re-running CMake...\n-- Configuring incomplete, errors occurred!\nFAILED: [code=1] build.ninja /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googlemock/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googletest/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googlemock/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googletest/CTestTestfile.cmake \n/home/agent/.local/lib/python3.12/site-packages/cmake/data/bin/cmake --regenerate-during-build -S/tmp/testscope-benchmark-6vo88p3c/telemetry-fixture -B/tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov\nCMake Error at CMakeLists.txt:3 (message):\n  Injected benchmark configuration failure\n\n\nninja: error: rebuilding 'build.ninja': subcommand failed\n"
+      "build_log": "[0/1] Re-running CMake...\n-- Configuring incomplete, errors occurred!\nFAILED: [code=1] build.ninja /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googlemock/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googletest/cmake_install.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googlemock/CTestTestfile.cmake /tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov/_deps/googletest-build/googletest/CTestTestfile.cmake \ncmake --regenerate-during-build -S/tmp/testscope-benchmark-6vo88p3c/telemetry-fixture -B/tmp/testscope-benchmark-6vo88p3c/telemetry-fixture/build-cov\nCMake Error at CMakeLists.txt:3 (message):\n  Injected benchmark configuration failure\n\n\nninja: error: rebuilding 'build.ninja': subcommand failed\n"
     }
   ],
   "limitations": [
