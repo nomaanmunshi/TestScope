@@ -28,7 +28,7 @@ Portable command with those tools on PATH:
 python3 benchmarks/mutate_eval.py --out tmp/benchmark/results --site docs
 ```
 
-The exact executed command, including development-machine tool paths, is in the `command` field of [results.json](benchmarks/results/results.json). Actual console output is in [run.log](benchmarks/results/run.log). [results.csv](benchmarks/results/results.csv) contains per-mutation timings and statuses. The exported [dashboard data](docs/data.json) includes normalized executions and process logs.
+The `command` field of [results.json](benchmarks/results/results.json) records the invocation with machine-specific paths and runner label normalized for publication. The dashboard export uses the same normalization. The [original captured result](https://github.com/nomaanmunshi/TestScope/blob/32eb43a2f0410bd0ce49aaed4b3f6932bbf90264/benchmarks/results/results.json) preserves the exact executed command, original runner identifier and all raw values. No measurements, outcomes, software versions or test counts have been changed. Actual console output is in [run.log](benchmarks/results/run.log). [results.csv](benchmarks/results/results.csv) contains per-mutation timings and statuses. The exported [dashboard data](docs/data.json) includes normalized executions and process logs.
 
 ## Results
 
