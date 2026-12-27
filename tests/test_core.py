@@ -13,6 +13,24 @@ from testscope import analyzer, coverage, db, report, runner, selector, static_d
 
 
 class ParserTests(unittest.TestCase):
+    def test_discovery_isolates_instrumented_profile(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary).resolve()
+            profiles = []
+
+            def listing(args, cwd, timeout=60, env=None):
+                profile = Path((env or {}).get("LLVM_PROFILE_FILE", "default.profraw"))
+                profile = cwd / profile
+                profile.write_text("simulated LLVM profile")
+                profiles.append(profile)
+                return "Suite.\n  Case\n"
+
+            with patch("testscope.runner.common.command", side_effect=listing):
+                self.assertEqual(runner.discover(repo / "tests", repo), {"Suite": ["Case"]})
+            self.assertFalse(profiles[0].is_relative_to(repo))
+            self.assertFalse(profiles[0].exists())
+            self.assertEqual(list(repo.iterdir()), [])
+
     def test_parameterized_listing_and_disabled_cases(self):
         output = """Running main() from gtest_main.cc
 Ordinary.
@@ -93,10 +111,12 @@ class CoverageVerificationTests(unittest.TestCase):
 
     def test_unverified_snapshots_cannot_be_used_for_selection(self):
         inventory = {"build/tests": {"suites": {"Suite": ["Case"]}}}
-        expected = {"build/tests": ["Suite"]}
+        expected = {"build/tests": {"Suite": ["Case"]}}
         self.assertFalse(selector.verified_inventory(json.dumps(inventory), expected))
         inventory["build/tests"]["verified_results"] = True
         self.assertTrue(selector.verified_inventory(json.dumps(inventory), expected))
+        self.assertFalse(selector.verified_inventory(json.dumps(inventory),
+                         {"build/tests": {"Suite": ["Case", "NewCase"]}}))
 
 
 @unittest.skipIf(os.name == "nt", "Executable script fixtures require POSIX")

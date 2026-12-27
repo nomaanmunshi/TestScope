@@ -1,0 +1,3381 @@
+{
+  "schema_version": 1,
+  "kind": "external-controlled-mutations",
+  "source_revision": "313b0d8798daee8a3771119254f06dad268a02b7",
+  "source_repository": "https://github.com/nomaanmunshi/AxialTrace",
+  "environment": {
+    "runner": "external-evaluation",
+    "os": "macOS-26.5.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "arm",
+    "logical_cpus": 10,
+    "cpu_quota": null,
+    "python": "3.12.16"
+  },
+  "build": {
+    "CMAKE_BUILD_TYPE": "Debug",
+    "CMAKE_CXX_COMPILER": "/opt/homebrew/opt/llvm/bin/clang++",
+    "CMAKE_CXX_COMPILER_AR": "/opt/homebrew/Cellar/llvm/23.1.8/bin/llvm-ar",
+    "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS": "/opt/homebrew/Cellar/llvm/23.1.8/bin/clang-scan-deps",
+    "CMAKE_CXX_COMPILER_RANLIB": "/opt/homebrew/Cellar/llvm/23.1.8/bin/llvm-ranlib",
+    "CMAKE_CXX_FLAGS": "-fprofile-instr-generate -fcoverage-mapping -O0 -g",
+    "CMAKE_CXX_FLAGS_DEBUG": "-g",
+    "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g -DNDEBUG",
+    "CMAKE_CXX_COMPILER-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_AR-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-ADVANCED": "1",
+    "CMAKE_CXX_COMPILER_RANLIB-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_DEBUG-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1",
+    "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+    "CMAKE_GENERATOR": "Ninja",
+    "CMAKE_GENERATOR_INSTANCE": "",
+    "CMAKE_GENERATOR_PLATFORM": "",
+    "CMAKE_GENERATOR_TOOLSET": "",
+    "compiler_version": "Homebrew clang version 23.1.8"
+  },
+  "workers": 2,
+  "repeats": 5,
+  "scope": "GoogleTest executables only; excludes CLI, viewer and walkthrough CTest tests",
+  "setup": "Debug coverage instrumentation; shared incremental build; filesystem caches uncontrolled",
+  "measurements": [
+    {
+      "mutation": {
+        "name": "encoder-rounds-down",
+        "file": "src/axis.cpp",
+        "old": "position + subcounts_per_count / 2",
+        "new": "position"
+      },
+      "head": "71d407b7264b430827e472df4a39e2c91a7eaf60",
+      "pairs": [
+        {
+          "repeat": 1,
+          "full": {
+            "run": {
+              "run_id": "62aefd6430314d5da503a7e8b7586d2e",
+              "status": "FAIL",
+              "wall_ms": 74.1532499960158,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 156.487667,
+              "build_ms": 0.000166
+            },
+            "plan": null,
+            "pipeline_ms": 156.533666,
+            "feedback_ms_shared_build": 704.6443330000001,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "1cb6ce18294b48d591870b7275ef189c",
+              "status": "FAIL",
+              "wall_ms": 72.36525000189431,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 125.549209,
+              "build_ms": 4.2e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "71d407b7264b430827e472df4a39e2c91a7eaf60",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.867833,
+                "incremental_build": 0.002209,
+                "build_identity": 17.435708,
+                "discovery": 5.0115,
+                "git_diff": 8.666583,
+                "snapshot_lookup": 0.161125,
+                "coverage_lookup": 0.055875,
+                "filter_and_plan": 0.005834,
+                "total": 52.206667
+              }
+            },
+            "pipeline_ms": 177.808292,
+            "feedback_ms_shared_build": 725.9189590000001,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 2,
+          "selected": {
+            "run": {
+              "run_id": "6eac8a934ad84b5ea91bfc187f0364fe",
+              "status": "FAIL",
+              "wall_ms": 72.19774999975925,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 124.73925,
+              "build_ms": 0.000167
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "71d407b7264b430827e472df4a39e2c91a7eaf60",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.205334,
+                "incremental_build": 0.001291,
+                "build_identity": 17.137834,
+                "discovery": 4.818666,
+                "git_diff": 8.437,
+                "snapshot_lookup": 0.129417,
+                "coverage_lookup": 0.04275,
+                "filter_and_plan": 0.006125,
+                "total": 50.778417
+              }
+            },
+            "pipeline_ms": 175.568334,
+            "feedback_ms_shared_build": 723.679001,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "e458489de62e4be3af3e761e989b8efd",
+              "status": "FAIL",
+              "wall_ms": 73.01008299691603,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 125.850958,
+              "build_ms": 4.2e-05
+            },
+            "plan": null,
+            "pipeline_ms": 125.879958,
+            "feedback_ms_shared_build": 673.990625,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 3,
+          "full": {
+            "run": {
+              "run_id": "5d847f11f4394267918e184217ee53de",
+              "status": "FAIL",
+              "wall_ms": 72.21387499885168,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 124.981042,
+              "build_ms": 0.0
+            },
+            "plan": null,
+            "pipeline_ms": 125.008375,
+            "feedback_ms_shared_build": 673.119042,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "a01f68ca011c4aedb8fca37c28376b69",
+              "status": "FAIL",
+              "wall_ms": 81.99291600612924,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 154.481625,
+              "build_ms": 4.1e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "71d407b7264b430827e472df4a39e2c91a7eaf60",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.200167,
+                "incremental_build": 0.001125,
+                "build_identity": 17.079958,
+                "discovery": 4.737,
+                "git_diff": 8.998375,
+                "snapshot_lookup": 0.111833,
+                "coverage_lookup": 0.042209,
+                "filter_and_plan": 0.005166,
+                "total": 51.175833
+              }
+            },
+            "pipeline_ms": 205.704666,
+            "feedback_ms_shared_build": 753.815333,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 4,
+          "selected": {
+            "run": {
+              "run_id": "e8d28f7a825e455898a4b1fbfaa79775",
+              "status": "FAIL",
+              "wall_ms": 78.1479169963859,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 138.802459,
+              "build_ms": 4.1e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "71d407b7264b430827e472df4a39e2c91a7eaf60",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.835917,
+                "incremental_build": 0.00125,
+                "build_identity": 17.383708,
+                "discovery": 5.081417,
+                "git_diff": 8.880292,
+                "snapshot_lookup": 0.105375,
+                "coverage_lookup": 0.040416,
+                "filter_and_plan": 0.004625,
+                "total": 52.333
+              }
+            },
+            "pipeline_ms": 191.179625,
+            "feedback_ms_shared_build": 739.290292,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "b229ecd5734a46afbb22b39fc7b60d18",
+              "status": "FAIL",
+              "wall_ms": 74.89737500145566,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 132.729625,
+              "build_ms": 4.2e-05
+            },
+            "plan": null,
+            "pipeline_ms": 132.762792,
+            "feedback_ms_shared_build": 680.873459,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 5,
+          "full": {
+            "run": {
+              "run_id": "841612432da44d6982c99f5d75f2ac21",
+              "status": "FAIL",
+              "wall_ms": 73.11354200646747,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 129.763333,
+              "build_ms": 8.3e-05
+            },
+            "plan": null,
+            "pipeline_ms": 129.789458,
+            "feedback_ms_shared_build": 677.900125,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "9e84de2e83e4472b8c860b73f5f532a9",
+              "status": "FAIL",
+              "wall_ms": 73.2521669997368,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 129.526875,
+              "build_ms": 8.3e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "71d407b7264b430827e472df4a39e2c91a7eaf60",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.970375,
+                "incremental_build": 0.002166,
+                "build_identity": 17.914,
+                "discovery": 5.298709,
+                "git_diff": 8.895041,
+                "snapshot_lookup": 0.218834,
+                "coverage_lookup": 0.065708,
+                "filter_and_plan": 0.0065,
+                "total": 53.371333
+              }
+            },
+            "pipeline_ms": 182.961167,
+            "feedback_ms_shared_build": 731.0718340000001,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Encoder",
+                "name": "RoundsToNearestCountAndFreezesLastReading"
+              }
+            ]
+          }
+        }
+      ],
+      "build_ms": 548.110667,
+      "build_status": "PASS"
+    },
+    {
+      "mutation": {
+        "name": "stop-one-tick-late",
+        "file": "src/axis.cpp",
+        "old": "quiet_ticks_ >= quiet_limit",
+        "new": "quiet_ticks_ > quiet_limit"
+      },
+      "head": "000dce3a77db24019440555f8dcb01227b83c1ce",
+      "pairs": [
+        {
+          "repeat": 1,
+          "selected": {
+            "run": {
+              "run_id": "8553b262741e4793a3bbec03c1acea8c",
+              "status": "FAIL",
+              "wall_ms": 75.60858399665449,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 132.104708,
+              "build_ms": 0.000125
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "000dce3a77db24019440555f8dcb01227b83c1ce",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 39.001667,
+                "incremental_build": 0.002542,
+                "build_identity": 24.867708,
+                "discovery": 5.889292,
+                "git_diff": 9.86975,
+                "snapshot_lookup": 0.114333,
+                "coverage_lookup": 0.042458,
+                "filter_and_plan": 0.005834,
+                "total": 79.793584
+              }
+            },
+            "pipeline_ms": 211.961542,
+            "feedback_ms_shared_build": 782.069292,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "eedee79324684195ba6489f1cd18ec73",
+              "status": "FAIL",
+              "wall_ms": 76.09695800056215,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 129.942625,
+              "build_ms": 8.3e-05
+            },
+            "plan": null,
+            "pipeline_ms": 129.973167,
+            "feedback_ms_shared_build": 700.080917,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 2,
+          "full": {
+            "run": {
+              "run_id": "43bf19f4d1b045f588c0d049f7df1986",
+              "status": "FAIL",
+              "wall_ms": 75.25683299900265,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 129.098375,
+              "build_ms": 4.2e-05
+            },
+            "plan": null,
+            "pipeline_ms": 129.125459,
+            "feedback_ms_shared_build": 699.233209,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "aba66cfdef0945b480330cdbabdccebe",
+              "status": "FAIL",
+              "wall_ms": 75.32166699820664,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 130.209167,
+              "build_ms": 8.3e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "000dce3a77db24019440555f8dcb01227b83c1ce",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.455542,
+                "incremental_build": 0.002458,
+                "build_identity": 17.322792,
+                "discovery": 4.76125,
+                "git_diff": 8.254708,
+                "snapshot_lookup": 0.096375,
+                "coverage_lookup": 0.038792,
+                "filter_and_plan": 0.004667,
+                "total": 50.936584
+              }
+            },
+            "pipeline_ms": 181.193125,
+            "feedback_ms_shared_build": 751.300875,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 3,
+          "selected": {
+            "run": {
+              "run_id": "3471f22de2b346f7b26a29e512adbe68",
+              "status": "FAIL",
+              "wall_ms": 75.61408299807226,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.390917,
+              "build_ms": 4.2e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "000dce3a77db24019440555f8dcb01227b83c1ce",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.610708,
+                "incremental_build": 0.001583,
+                "build_identity": 17.090542,
+                "discovery": 4.585542,
+                "git_diff": 8.271791,
+                "snapshot_lookup": 0.107917,
+                "coverage_lookup": 0.04025,
+                "filter_and_plan": 0.004417,
+                "total": 50.71275
+              }
+            },
+            "pipeline_ms": 179.144542,
+            "feedback_ms_shared_build": 749.252292,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "aa16f955468f49aaa13aae12d3b77ad9",
+              "status": "FAIL",
+              "wall_ms": 75.67983399349032,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 129.314292,
+              "build_ms": 8.3e-05
+            },
+            "plan": null,
+            "pipeline_ms": 129.343041,
+            "feedback_ms_shared_build": 699.450791,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 4,
+          "full": {
+            "run": {
+              "run_id": "7b4b7cc9f0324560ac90d5ae1aac36cc",
+              "status": "FAIL",
+              "wall_ms": 75.63858300272841,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.944166,
+              "build_ms": 8.4e-05
+            },
+            "plan": null,
+            "pipeline_ms": 128.969416,
+            "feedback_ms_shared_build": 699.077166,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "6bdd17e9ec294f37bb9e2186d844663d",
+              "status": "FAIL",
+              "wall_ms": 75.71699999971315,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 129.447166,
+              "build_ms": 4.2e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "000dce3a77db24019440555f8dcb01227b83c1ce",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.557583,
+                "incremental_build": 0.002,
+                "build_identity": 17.410709,
+                "discovery": 4.856166,
+                "git_diff": 8.441459,
+                "snapshot_lookup": 0.099666,
+                "coverage_lookup": 0.040292,
+                "filter_and_plan": 0.005375,
+                "total": 51.41325
+              }
+            },
+            "pipeline_ms": 180.907458,
+            "feedback_ms_shared_build": 751.015208,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 5,
+          "selected": {
+            "run": {
+              "run_id": "cfc348f228ea43be8e08aa2ece2ba214",
+              "status": "FAIL",
+              "wall_ms": 76.30537500517676,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.945958,
+              "build_ms": 0.0
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "000dce3a77db24019440555f8dcb01227b83c1ce",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": [
+                    "Executed src/axis.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Control.*:Encoder.*:Motion.*:Replay.*:Trace.*"
+              },
+              "timing_ms": {
+                "revision_validation": 21.057875,
+                "incremental_build": 0.00175,
+                "build_identity": 17.97225,
+                "discovery": 4.839875,
+                "git_diff": 8.47125,
+                "snapshot_lookup": 0.09975,
+                "coverage_lookup": 0.036,
+                "filter_and_plan": 0.004875,
+                "total": 52.483625
+              }
+            },
+            "pipeline_ms": 181.47275,
+            "feedback_ms_shared_build": 751.5805,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "cb2cdaf21dfd4e2987b31617188eaa76",
+              "status": "FAIL",
+              "wall_ms": 76.12758399773156,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 129.69675,
+              "build_ms": 8.3e-05
+            },
+            "plan": null,
+            "pipeline_ms": 129.728209,
+            "feedback_ms_shared_build": 699.835959,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              }
+            ]
+          }
+        }
+      ],
+      "build_ms": 570.10775,
+      "build_status": "PASS"
+    },
+    {
+      "mutation": {
+        "name": "replay-stop-one-tick-late",
+        "file": "src/replay.cpp",
+        "old": "row.tick - last_motion >= replay.quiet_ticks",
+        "new": "row.tick - last_motion > replay.quiet_ticks"
+      },
+      "head": "6fb1cfd50f80611e55207882db2efb0f6a93d7c1",
+      "pairs": [
+        {
+          "repeat": 1,
+          "full": {
+            "run": {
+              "run_id": "77fdf75dcc1244e5b33c0684d4c5cdf2",
+              "status": "FAIL",
+              "wall_ms": 75.45383300021058,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 143.955417,
+              "build_ms": 0.000125
+            },
+            "plan": null,
+            "pipeline_ms": 143.995667,
+            "feedback_ms_shared_build": 712.96275,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "201e321a76e54fcead6ceea60a0d75b9",
+              "status": "FAIL",
+              "wall_ms": 42.39870799938217,
+              "suites": 1,
+              "tests": 17,
+              "total_ms": 95.016625,
+              "build_ms": 8.3e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "6fb1cfd50f80611e55207882db2efb0f6a93d7c1",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/replay.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/replay.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 19.967667,
+                "incremental_build": 0.001041,
+                "build_identity": 17.842334,
+                "discovery": 4.580125,
+                "git_diff": 8.1085,
+                "snapshot_lookup": 0.116416,
+                "coverage_lookup": 0.028,
+                "filter_and_plan": 0.005,
+                "total": 50.649083
+              }
+            },
+            "pipeline_ms": 145.708417,
+            "feedback_ms_shared_build": 714.6755,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 2,
+          "selected": {
+            "run": {
+              "run_id": "1d564951d4ff4766a4d60af24b9d8f35",
+              "status": "FAIL",
+              "wall_ms": 42.18725000100676,
+              "suites": 1,
+              "tests": 17,
+              "total_ms": 96.652458,
+              "build_ms": 0.0
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "6fb1cfd50f80611e55207882db2efb0f6a93d7c1",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/replay.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/replay.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.480042,
+                "incremental_build": 0.002,
+                "build_identity": 17.3185,
+                "discovery": 4.860916,
+                "git_diff": 8.3445,
+                "snapshot_lookup": 0.098042,
+                "coverage_lookup": 0.024667,
+                "filter_and_plan": 0.004083,
+                "total": 51.13275
+              }
+            },
+            "pipeline_ms": 147.826375,
+            "feedback_ms_shared_build": 716.793458,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "4eceb3ae1839417a9578adbccb0eb1f3",
+              "status": "FAIL",
+              "wall_ms": 74.70954200107371,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.06825,
+              "build_ms": 4.2e-05
+            },
+            "plan": null,
+            "pipeline_ms": 128.100875,
+            "feedback_ms_shared_build": 697.067958,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 3,
+          "full": {
+            "run": {
+              "run_id": "ab68ec228845443897341390443558e9",
+              "status": "FAIL",
+              "wall_ms": 75.03366700257175,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 127.632208,
+              "build_ms": 8.3e-05
+            },
+            "plan": null,
+            "pipeline_ms": 127.660417,
+            "feedback_ms_shared_build": 696.6275,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "342b9024641d40fdad1ee4051def0977",
+              "status": "FAIL",
+              "wall_ms": 42.142708000028506,
+              "suites": 1,
+              "tests": 17,
+              "total_ms": 95.41525,
+              "build_ms": 4.2e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "6fb1cfd50f80611e55207882db2efb0f6a93d7c1",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/replay.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/replay.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 19.834625,
+                "incremental_build": 0.001959,
+                "build_identity": 17.268791,
+                "discovery": 5.028375,
+                "git_diff": 8.322459,
+                "snapshot_lookup": 0.100166,
+                "coverage_lookup": 0.024959,
+                "filter_and_plan": 0.004125,
+                "total": 50.585459
+              }
+            },
+            "pipeline_ms": 146.045875,
+            "feedback_ms_shared_build": 715.012958,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 4,
+          "selected": {
+            "run": {
+              "run_id": "b6ea4bb0509743dfbdd8a1a14356c44f",
+              "status": "FAIL",
+              "wall_ms": 42.350083000201266,
+              "suites": 1,
+              "tests": 17,
+              "total_ms": 95.737709,
+              "build_ms": 8.3e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "6fb1cfd50f80611e55207882db2efb0f6a93d7c1",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/replay.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/replay.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.550583,
+                "incremental_build": 0.00175,
+                "build_identity": 18.333333,
+                "discovery": 4.972625,
+                "git_diff": 8.573334,
+                "snapshot_lookup": 0.09475,
+                "coverage_lookup": 0.0225,
+                "filter_and_plan": 0.003916,
+                "total": 52.552791
+              }
+            },
+            "pipeline_ms": 148.330541,
+            "feedback_ms_shared_build": 717.297624,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "b3a64cb966fb4b3d93bc04aaa971fd41",
+              "status": "FAIL",
+              "wall_ms": 75.06908300274517,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.605167,
+              "build_ms": 8.4e-05
+            },
+            "plan": null,
+            "pipeline_ms": 128.634708,
+            "feedback_ms_shared_build": 697.601791,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 5,
+          "full": {
+            "run": {
+              "run_id": "fa052a170cab4a12827a0b5f880aa4f4",
+              "status": "FAIL",
+              "wall_ms": 75.30033300281502,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 127.747125,
+              "build_ms": 8.4e-05
+            },
+            "plan": null,
+            "pipeline_ms": 127.778416,
+            "feedback_ms_shared_build": 696.745499,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "620c6786b1274a57aca2bbf1c114d7c9",
+              "status": "FAIL",
+              "wall_ms": 42.48054200434126,
+              "suites": 1,
+              "tests": 17,
+              "total_ms": 96.134334,
+              "build_ms": 0.0
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "6fb1cfd50f80611e55207882db2efb0f6a93d7c1",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": false,
+              "reasons": [
+                "Selected suites that executed the changed source files at the base revision."
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/replay.cpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": [
+                    "Executed src/replay.cpp at the base revision"
+                  ]
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+              "filters": {
+                "build/axis_tests": "Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.57275,
+                "incremental_build": 0.002209,
+                "build_identity": 17.218083,
+                "discovery": 4.749708,
+                "git_diff": 8.268125,
+                "snapshot_lookup": 0.109542,
+                "coverage_lookup": 0.024792,
+                "filter_and_plan": 0.004416,
+                "total": 50.949625
+              }
+            },
+            "pipeline_ms": 147.129041,
+            "feedback_ms_shared_build": 716.096124,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "AcceptsEveryBaselineScenario"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ChangingCommandDirectionDoesNotHideMissingFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CorrectFixturePasses"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "MovementJustBeforeDeadlineRestartsObservationWindow"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "NamesExpectedAndObservedStopTicks"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReadsWindowsLineEndingsAndLegacyPolicy"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ReportsNeverObservedStop"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "SummaryNamesStopTicksForCorrectAndDelayedRuns"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "ZeroCommandBreaksQuietInterval"
+              }
+            ]
+          }
+        }
+      ],
+      "build_ms": 568.967083,
+      "build_status": "PASS"
+    },
+    {
+      "mutation": {
+        "name": "header-change-fallback",
+        "file": "src/axis.hpp",
+        "old": "quiet_limit = 12",
+        "new": "quiet_limit = 13"
+      },
+      "head": "ac16e99f25e8a905f671b20a57ab4cbda174ada0",
+      "pairs": [
+        {
+          "repeat": 1,
+          "selected": {
+            "run": {
+              "run_id": "9541d2dfaa3d40abac44733125dfca7a",
+              "status": "FAIL",
+              "wall_ms": 74.56349999847589,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.692083,
+              "build_ms": 8.4e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "ac16e99f25e8a905f671b20a57ab4cbda174ada0",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": true,
+              "reasons": [
+                "Header change; version 0.1 uses full-suite fallback: src/axis.hpp"
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.hpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": []
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "filters": {
+                "build/axis_tests": "Motion.*:Control.*:Encoder.*:Trace.*:Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 32.419208,
+                "incremental_build": 0.002,
+                "build_identity": 20.936917,
+                "discovery": 5.322083,
+                "git_diff": 8.842334,
+                "filter_and_plan": 0.02825,
+                "total": 67.550792
+              }
+            },
+            "pipeline_ms": 196.310709,
+            "feedback_ms_shared_build": 1270.905168,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "de667b0c4a6e4bb880fcc04346167a0d",
+              "status": "FAIL",
+              "wall_ms": 74.9740839964943,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.854041,
+              "build_ms": 8.3e-05
+            },
+            "plan": null,
+            "pipeline_ms": 128.886167,
+            "feedback_ms_shared_build": 1203.480626,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 2,
+          "full": {
+            "run": {
+              "run_id": "53ac46c74f974114981568dbe8aa4d05",
+              "status": "FAIL",
+              "wall_ms": 74.37595800001873,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 126.762291,
+              "build_ms": 8.3e-05
+            },
+            "plan": null,
+            "pipeline_ms": 126.793792,
+            "feedback_ms_shared_build": 1201.3882509999999,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "0c7d07b261104db48e3d2154ce7b3b5b",
+              "status": "FAIL",
+              "wall_ms": 76.1530829986441,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 134.995458,
+              "build_ms": 0.0
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "ac16e99f25e8a905f671b20a57ab4cbda174ada0",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": true,
+              "reasons": [
+                "Header change; version 0.1 uses full-suite fallback: src/axis.hpp"
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.hpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": []
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "filters": {
+                "build/axis_tests": "Motion.*:Control.*:Encoder.*:Trace.*:Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 23.113583,
+                "incremental_build": 0.002333,
+                "build_identity": 18.314834,
+                "discovery": 5.327708,
+                "git_diff": 9.672458,
+                "filter_and_plan": 0.039125,
+                "total": 56.470041
+              }
+            },
+            "pipeline_ms": 191.530042,
+            "feedback_ms_shared_build": 1266.124501,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 3,
+          "selected": {
+            "run": {
+              "run_id": "62ba566bfe654d51bb1fc8ae906c443e",
+              "status": "FAIL",
+              "wall_ms": 76.95958299882477,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 136.202792,
+              "build_ms": 4.2e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "ac16e99f25e8a905f671b20a57ab4cbda174ada0",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": true,
+              "reasons": [
+                "Header change; version 0.1 uses full-suite fallback: src/axis.hpp"
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.hpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": []
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "filters": {
+                "build/axis_tests": "Motion.*:Control.*:Encoder.*:Trace.*:Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 20.97025,
+                "incremental_build": 0.001708,
+                "build_identity": 17.908208,
+                "discovery": 4.994667,
+                "git_diff": 10.642667,
+                "filter_and_plan": 0.04575,
+                "total": 54.56325
+              }
+            },
+            "pipeline_ms": 190.8295,
+            "feedback_ms_shared_build": 1265.423959,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "14179fd5ab454e6bbd02e422e5c5f0c4",
+              "status": "FAIL",
+              "wall_ms": 76.27258399588754,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 133.902125,
+              "build_ms": 4.2e-05
+            },
+            "plan": null,
+            "pipeline_ms": 133.945042,
+            "feedback_ms_shared_build": 1208.539501,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 4,
+          "full": {
+            "run": {
+              "run_id": "61f889ef971145eebe036711b30e0757",
+              "status": "FAIL",
+              "wall_ms": 76.18504100537393,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 133.286458,
+              "build_ms": 0.0
+            },
+            "plan": null,
+            "pipeline_ms": 133.318167,
+            "feedback_ms_shared_build": 1207.9126259999998,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          },
+          "selected": {
+            "run": {
+              "run_id": "e073f688d12e406e8dc6b441c3b6c8d3",
+              "status": "FAIL",
+              "wall_ms": 76.03387500421377,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 133.948,
+              "build_ms": 4.2e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "ac16e99f25e8a905f671b20a57ab4cbda174ada0",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": true,
+              "reasons": [
+                "Header change; version 0.1 uses full-suite fallback: src/axis.hpp"
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.hpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": []
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "filters": {
+                "build/axis_tests": "Motion.*:Control.*:Encoder.*:Trace.*:Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 22.03825,
+                "incremental_build": 0.001916,
+                "build_identity": 18.74275,
+                "discovery": 5.327375,
+                "git_diff": 8.930375,
+                "filter_and_plan": 0.031042,
+                "total": 55.071708
+              }
+            },
+            "pipeline_ms": 189.08025,
+            "feedback_ms_shared_build": 1263.674709,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          }
+        },
+        {
+          "repeat": 5,
+          "selected": {
+            "run": {
+              "run_id": "0a84f2e38c8243f58790c9e059471836",
+              "status": "FAIL",
+              "wall_ms": 74.15716599643929,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.822084,
+              "build_ms": 8.4e-05
+            },
+            "plan": {
+              "base": "313b0d8798daee8a3771119254f06dad268a02b7",
+              "head": "ac16e99f25e8a905f671b20a57ab4cbda174ada0",
+              "repo_id": "https://github.com/nomaanmunshi/AxialTrace",
+              "full": true,
+              "reasons": [
+                "Header change; version 0.1 uses full-suite fallback: src/axis.hpp"
+              ],
+              "changed_files": [
+                {
+                  "status": "M",
+                  "path": "src/axis.hpp"
+                }
+              ],
+              "selected": [
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Motion",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Control",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Encoder",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Trace",
+                  "reasons": []
+                },
+                {
+                  "binary": "build/axis_tests",
+                  "suite": "Replay",
+                  "reasons": []
+                }
+              ],
+              "total_suites": 5,
+              "granularity": "file",
+              "filters": {
+                "build/axis_tests": "Motion.*:Control.*:Encoder.*:Trace.*:Replay.*"
+              },
+              "timing_ms": {
+                "revision_validation": 22.491,
+                "incremental_build": 0.001792,
+                "build_identity": 18.12825,
+                "discovery": 4.879375,
+                "git_diff": 8.614708,
+                "filter_and_plan": 0.027084,
+                "total": 54.142209
+              }
+            },
+            "pipeline_ms": 183.013125,
+            "feedback_ms_shared_build": 1257.6075839999999,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          },
+          "full": {
+            "run": {
+              "run_id": "12dfbe8549e64cf2bb4bd3d1aceb2423",
+              "status": "FAIL",
+              "wall_ms": 74.7644160001073,
+              "suites": 5,
+              "tests": 31,
+              "total_ms": 128.300791,
+              "build_ms": 4.2e-05
+            },
+            "plan": null,
+            "pipeline_ms": 128.334791,
+            "feedback_ms_shared_build": 1202.92925,
+            "failed_tests": [
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultLatchHoldsAfterMeasurementsRecover"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "FaultStartMovesDetectionDeadline"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "JamAndFreezeHaveIdenticalFeedback"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Control",
+                "name": "SlowFaultDeadlineIncludesEarlierQuietReadings"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "CatchesOneTickDelayInLiveControllerOutput"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "FaultSweepCoversLastSampleAndTruncatedWindows"
+              },
+              {
+                "binary": "build/axis_tests",
+                "suite": "Replay",
+                "name": "IgnoresPhysicsEvenWhenControllerOutputIsFaulty"
+              }
+            ]
+          }
+        }
+      ],
+      "build_ms": 1074.594459,
+      "build_status": "PASS"
+    }
+  ],
+  "completed": true,
+  "coverage": {
+    "snapshot_id": "fffbb29e6f154b77897773b983df85be",
+    "commit_sha": "313b0d8798daee8a3771119254f06dad268a02b7",
+    "files": 5,
+    "line_suite_links": 603
+  },
+  "index_ms": 333.701792,
+  "baseline": {
+    "run_id": "bd37dc106b31433382de93e2e72a0e29",
+    "status": "PASS",
+    "wall_ms": 75.82491700304672,
+    "suites": 5,
+    "tests": 31,
+    "total_ms": 130.325958,
+    "build_ms": 0.000125
+  },
+  "summary": {
+    "paired_observations": 20,
+    "valid_pairs": 20,
+    "full_detected_pairs": 20,
+    "selected_detected_pairs": 20,
+    "all_full_failed_tests_retained_pairs": 20,
+    "median_full_pipeline_ms": 129.0474375,
+    "median_selected_pipeline_ms": 181.3329375,
+    "median_paired_savings_ms": -52.002854
+  }
+}

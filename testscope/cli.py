@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import analyzer, coverage, db, report, runner, selector
+from . import analyzer, ci_history, coverage, db, report, runner, selector
 
 
 def parser():
@@ -37,6 +37,18 @@ def parser():
     command.add_argument("--out", type=Path)
     command.add_argument("--site", type=Path)
     command.add_argument("--benchmark", type=Path, help="Measured mutation benchmark JSON")
+    command = commands.add_parser("export-ci", help="Export measured runs with CI provenance")
+    command.add_argument("--db", required=True, type=Path)
+    command.add_argument("--out", required=True, type=Path)
+    command.add_argument("--repository", required=True)
+    command.add_argument("--workflow-run", required=True, type=int)
+    command.add_argument("--attempt", required=True, type=int)
+    command.add_argument("--commit", required=True)
+    command = commands.add_parser("import-ci", help="Merge measured CI artifacts without duplicate runs")
+    command.add_argument("--db", required=True, type=Path)
+    command.add_argument("artifacts", nargs="+", type=Path)
+    command = commands.add_parser("ci-history")
+    command.add_argument("--db", required=True, type=Path)
     command = commands.add_parser("serve")
     command.add_argument("--dir", type=Path, default=Path("docs"))
     command.add_argument("--port", type=int, default=8080)
@@ -55,18 +67,25 @@ def run(args):
         return 0
     connection = db.connect(args.db)
     try:
-        if args.action == "collect":
+        if args.action == "export-ci":
+            result = ci_history.export_artifact(connection, args.out, args.repository,
+                                                args.workflow_run, args.attempt, args.commit)
+        elif args.action == "import-ci":
+            result = {"artifacts": [ci_history.import_artifact(connection, path) for path in args.artifacts]}
+        elif args.action == "ci-history":
+            result = {"artifacts": ci_history.history(connection)}
+        elif args.action == "collect":
             result = runner.collect(connection, args.repo, args.build_dir, args.binary,
                                     args.workers, args.timeout, args.runner_id)
         elif args.action == "index-coverage":
             result = coverage.index_coverage(connection, args.repo, args.build_dir, args.binary,
                                              args.llvm_cov, args.llvm_profdata, args.timeout)
         elif args.action == "select":
-            result = selector.select(connection, args.repo, args.build_dir, args.binary, args.base, args.head)
+            result = selector.select(connection, args.repo, args.build_dir, args.binary, args.base, args.head, workers=args.workers)
             if args.execute and result["selected"]:
                 result["execution"] = runner.collect(connection, args.repo, args.build_dir, args.binary,
                                                       args.workers, args.timeout, args.runner_id,
-                                                      selection=result)
+                                                      selection=result, rebuild=False)
         else:
             if not args.out and not args.site:
                 raise ValueError("Provide --out report.html, --site docs, or both.")
@@ -88,7 +107,7 @@ def main():
         return run(parser().parse_args())
     except KeyboardInterrupt:
         return 130
-    except (ValueError, OSError, sqlite3.Error, subprocess.SubprocessError) as error:
+    except (ValueError, TypeError, KeyError, OSError, sqlite3.Error, subprocess.SubprocessError) as error:
         print(f"testscope: {error}", file=sys.stderr)
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
             print(error.stderr, file=sys.stderr)

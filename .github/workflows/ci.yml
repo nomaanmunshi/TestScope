@@ -35,6 +35,19 @@ jobs:
           mkdir -p tmp/benchmark
           python benchmarks/mutate_eval.py --compiler clang++-18 --llvm-cov llvm-cov-18 --llvm-profdata llvm-profdata-18 --out tmp/benchmark/results --site tmp/dashboard --runner-id github-ubuntu24-clang18 | tee tmp/benchmark/run.log
           cat tmp/benchmark/results/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Export CI history artifact
+        if: always() && hashFiles('tmp/benchmark/results/results.sqlite') != ''
+        run: |
+          python -m testscope.cli export-ci --db tmp/benchmark/results/results.sqlite \
+            --out tmp/ci-history.json --repository "$GITHUB_REPOSITORY" \
+            --workflow-run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --commit "$GITHUB_SHA"
+      - name: Retain CI history
+        if: always() && hashFiles('tmp/ci-history.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: testscope-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tmp/ci-history.json
+          if-no-files-found: error
       - name: Retain evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

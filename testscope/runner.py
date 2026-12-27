@@ -30,7 +30,10 @@ def parse_listing(output):
 
 
 def discover(binary, repo):
-    suites = parse_listing(common.command([binary, "--gtest_list_tests"], repo))
+    # Instrumented binaries emit a profile even when only listing tests.
+    with tempfile.TemporaryDirectory(prefix="testscope-list-") as temporary:
+        env = {**os.environ, "LLVM_PROFILE_FILE": str(Path(temporary) / "listing-%p.profraw")}
+        suites = parse_listing(common.command([binary, "--gtest_list_tests"], repo, env=env))
     if not suites:
         raise ValueError(f"No enabled GoogleTest tests discovered in {binary}")
     return suites
@@ -43,7 +46,9 @@ def parse_report(text):
         for case in suite.get("testsuite", []):
             if case.get("status") == "NOTRUN":
                 continue
-            duration = float(str(case.get("time", "0s")).removesuffix("s")) * 1000
+            if case.get("status") != "RUN" or "time" not in case:
+                raise ValueError("Missing execution status or time in GoogleTest report.")
+            duration = float(str(case["time"]).removesuffix("s")) * 1000
             if not math.isfinite(duration) or duration < 0:
                 raise ValueError("Invalid test duration in GoogleTest report.")
             skipped = case.get("result") in ("SKIPPED", "SUPPRESSED")
@@ -118,13 +123,16 @@ def task_estimates(connection, repository, env_key, build_key):
 
 def collect(connection, repo, build_dir, binaries, workers=1, timeout=60, runner_id=None,
             selection=None, rebuild=True):
+    total_started = time.perf_counter_ns()
     repo = common.root_path(repo)
     common.require_clean(repo)
     if workers < 1 or timeout <= 0 or not math.isfinite(timeout):
         raise ValueError("Workers and timeout must be positive.")
     build_dir = (repo / build_dir).resolve()
+    build_started = time.perf_counter_ns()
     if rebuild:
         common.command(["cmake", "--build", build_dir, "--parallel", str(workers)], repo, timeout=600)
+    build_ms = (time.perf_counter_ns() - build_started) / 1e6
     paths = common.executable_paths(repo, binaries)
     build_info, build_key = common.build_identity(build_dir)
     env = common.environment(runner_id)
@@ -175,4 +183,5 @@ def collect(connection, repo, build_dir, binaries, workers=1, timeout=60, runner
             """, [(cursor.lastrowid, test["suite"], test["name"], test["status"], test["duration_ms"])
                   for test in result["tests"]])
     return {"run_id": run_id, "status": status, "wall_ms": wall_ms,
-            "suites": len(results), "tests": sum(len(item["tests"]) for item in results)}
+            "suites": len(results), "tests": sum(len(item["tests"]) for item in results),
+            "total_ms": (time.perf_counter_ns() - total_started) / 1e6, "build_ms": build_ms}

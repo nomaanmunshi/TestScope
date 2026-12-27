@@ -56,9 +56,54 @@ Compiled integration checks require the toolchain above. Missing tools produce e
 ## Limits
 
 - Selection is file-level. Headers trigger a full run; there is no transitive include parser. Historical coverage cannot guarantee detection of newly introduced dependencies.
-- The experiment covers one small fixture, one machine, and one execution per strategy per mutation. It has not been evaluated on fmt, AxialTrace, or ABB software.
+- The original fixture experiment covers one small fixture, one machine, and one execution per strategy per mutation. A separate controlled AxialTrace evaluation is documented in [AXIALTRACE.md](AXIALTRACE.md). Neither experiment establishes performance on ABB software.
 - GitHub Pages displays exported results. It cannot run local C++ tests. Flakiness is suspected from mixed outcomes; quarantine is never automatic. Timing warnings require comparable runs and do not establish causation.
 
 The Dockerfile fixes the Ubuntu image digest and Clang major version. Apt package revisions are not locked. The image has not been built in the development environment.
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Cross-run CI history and selection profiling
+
+`select` now reports per-stage timings, including Git validation and diff, build,
+executable discovery, snapshot lookup and coverage lookup. The full test inventory
+(including case names) must match the indexed base. `select --execute` reuses the
+build already performed during selection. Historical timing records above remain unchanged.
+
+Each CI attempt can export its normalized results and raw reports in a separate
+JSON artifact. To aggregate two downloaded `ci-history.json` artifacts, run:
+
+```bash
+testscope import-ci --db tmp/history.sqlite /path/to/first/ci-history.json /path/to/second/ci-history.json
+testscope ci-history --db tmp/history.sqlite
+testscope analyze --db tmp/history.sqlite --site tmp/history-dashboard
+```
+
+Import is atomic per artifact, namespaced by repository, workflow run and attempt.
+Identical imports are no-ops; conflicting versions are rejected. Process errors
+remain errors. This collects existing test runs, not reusable coverage snapshots.
+CI benchmark artifacts are controlled fixture experiments, not production results.
+
+## External evaluation: AxialTrace
+
+Use a clean checkout of AxialTrace, matching Clang/LLVM tools, and a fresh output directory:
+
+```bash
+python benchmarks/external_eval.py --repo ../AxialTrace --out tmp/axialtrace-evaluation --repeats 5
+```
+
+The script uses a disposable checkout, indexes a passing base, applies four controlled
+mutations, alternates full and selected execution order, and records actual paired
+wall times plus selection phases and a shared rebuild. It evaluates GoogleTest tests
+only, not AxialTrace's CLI/viewer checks. The output is a new experiment, not evidence
+of a speedup until measured. Previous fixture results and raw evidence are unchanged.
+
+
+## Recorded AxialTrace results
+
+Across 20 paired observations of four controlled mutations, TestScope
+retained every failing test detected by the full suite. Median pipeline
+time was 181.33 ms versus 129.05 ms for the full suite.
+Selection overhead exceeded the execution savings.
+
+[Methodology and recorded evidence](AXIALTRACE.md)

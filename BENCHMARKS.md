@@ -50,4 +50,4 @@ The benchmark retained 67 runs, 265 suite processes, and 954 individual test exe
 
 The selector retained detection of all assertion-detected mutations in this experiment. Its selection cost exceeded the execution time saved. There is no demonstrated overall speedup here.
 
-This is a functional experiment on a small fixture. One observation per strategy per mutation does not establish a stable speedup distribution. Fixture tests use real repeated parsing, statistics, and trace operations; they do not sleep to inflate execution time. fmt, AxialTrace, historical regressions, multiple machines, and larger suites remain unevaluated.
+This is a functional experiment on a small fixture. One observation per strategy per mutation does not establish a stable speedup distribution. Fixture tests use real repeated parsing, statistics, and trace operations; they do not sleep to inflate execution time. A subsequent [AxialTrace evaluation](AXIALTRACE.md) extends the experiment to a second C++ codebase. Larger suites and historical production regressions remain unevaluated.

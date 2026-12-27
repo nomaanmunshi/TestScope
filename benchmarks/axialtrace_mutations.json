@@ -1,0 +1,6 @@
+[
+  {"name":"encoder-rounds-down","file":"src/axis.cpp","old":"position + subcounts_per_count / 2","new":"position"},
+  {"name":"stop-one-tick-late","file":"src/axis.cpp","old":"quiet_ticks_ >= quiet_limit","new":"quiet_ticks_ > quiet_limit"},
+  {"name":"replay-stop-one-tick-late","file":"src/replay.cpp","old":"row.tick - last_motion >= replay.quiet_ticks","new":"row.tick - last_motion > replay.quiet_ticks"},
+  {"name":"header-change-fallback","file":"src/axis.hpp","old":"quiet_limit = 12","new":"quiet_limit = 13"}
+]

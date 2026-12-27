@@ -31,8 +31,9 @@ def revision(repo, ref):
 
 
 def require_clean(repo):
-    if git(repo, "status", "--porcelain", "--untracked-files=normal"):
-        raise ValueError("Repository has uncommitted changes; commit or stash them first.")
+    status = git(repo, "status", "--porcelain", "--untracked-files=normal")
+    if status:
+        raise ValueError(f"Repository has uncommitted changes in {repo}:\n{status}")
 
 
 def repo_id(repo):

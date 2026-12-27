@@ -30,6 +30,9 @@ def run_benchmark(args, work):
     repo = work / "telemetry-fixture"
     shutil.copytree(project / "examples" / "telemetry", repo)
     common.git(repo, "init", "-b", "main")
+    # Stable logical identity for this controlled fixture across independent CI runs.
+    # This remote is metadata only; no fetch or push is performed.
+    common.git(repo, "remote", "add", "origin", "https://github.com/nomaanmunshi/TestScope/tree/main/examples/telemetry")
     common.git(repo, "config", "user.name", "TestScope benchmark")
     common.git(repo, "config", "user.email", "benchmark@example.invalid")
     base = commit(repo, "add telemetry fixture for measured mutation evaluation")

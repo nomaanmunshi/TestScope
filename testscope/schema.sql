@@ -62,3 +62,19 @@ CREATE INDEX IF NOT EXISTS execution_test ON test_executions(suite, name, proces
 CREATE INDEX IF NOT EXISTS process_run ON processes(run_id);
 CREATE INDEX IF NOT EXISTS coverage_file ON coverage_index(snapshot_id, source_file);
 CREATE INDEX IF NOT EXISTS runs_history ON runs(repo_id, env_key, build_key, started_at);
+
+CREATE TABLE IF NOT EXISTS ci_imports (
+    artifact_key TEXT PRIMARY KEY,
+    repository TEXT NOT NULL,
+    workflow_run INTEGER NOT NULL CHECK(workflow_run > 0),
+    attempt INTEGER NOT NULL CHECK(attempt > 0),
+    commit_sha TEXT NOT NULL,
+    content_hash TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ci_run_sources (
+    run_id TEXT PRIMARY KEY REFERENCES runs(run_id) ON DELETE CASCADE,
+    artifact_key TEXT NOT NULL REFERENCES ci_imports(artifact_key),
+    original_run_id TEXT NOT NULL,
+    UNIQUE(artifact_key, original_run_id)
+);
